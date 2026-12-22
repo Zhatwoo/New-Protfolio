@@ -70,39 +70,46 @@ export default function Experience() {
   ];
 
   return (
-    <section className="py-20 sm:py-32 bg-gray-50 dark:bg-gray-950">
-      <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
-        <h2 className="text-4xl sm:text-5xl font-bold text-black dark:text-white mb-16">Experience</h2>
+    <section className="py-24 sm:py-32 bg-[#0a0a0a] text-[#eaeaea] border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div className="mb-16">
+          <h2 className="text-5xl sm:text-6xl font-black text-white leading-[0.9] tracking-tighter uppercase mb-4">
+            Experience
+          </h2>
+          <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest border-l-4 border-white inline-block pl-3">
+            Professional journey
+          </p>
+        </div>
 
-        <div className="space-y-8">
+        <div className="relative">
+          <div className="absolute left-[48px] top-0 bottom-0 w-px bg-white/10" />
+
           {experience.map((job, index) => (
-            <div
-              key={index}
-              className="bg-white dark:bg-black p-8 rounded-xl border border-gray-200 dark:border-gray-800 hover:shadow-lg transition-shadow"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-4">
-                <div>
-                  <h3 className="text-2xl font-bold text-black dark:text-white">{job.title}</h3>
-                  <p className="text-lg text-gray-600 dark:text-gray-400 mt-1">{job.company}</p>
+            <div key={index} className="relative pl-16 mb-16 group">
+              <div className="absolute left-[42px] top-3 w-4 h-4 rounded-full bg-white border-4 border-[#0a0a0a] z-10 group-hover:bg-[#b0b0b0] group-hover:border-[#b0b0b0] transition-colors" />
+
+              <div className="border border-white/10 bg-white/5 p-8 rounded-none hover:border-white/30 transition-colors">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-4">
+                  <div>
+                    <h3 className="text-2xl font-black text-white uppercase tracking-tighter">{job.title}</h3>
+                    <p className="text-[#b0b0b0] text-sm font-bold uppercase tracking-widest mt-1">{job.company}</p>
+                  </div>
+                  <span className="text-[10px] font-black text-white uppercase tracking-widest border border-white/20 px-3 py-1">
+                    {job.period}
+                  </span>
                 </div>
-                <span className="text-sm font-semibold text-gray-500 dark:text-gray-400 mt-2 sm:mt-0">
-                  {job.period}
-                </span>
+                <p className="text-[#a0a0a0] leading-relaxed mb-4">{job.description}</p>
+                {job.highlights?.length > 0 && (
+                  <ul className="space-y-3">
+                    {job.highlights.map((item) => (
+                      <li key={item} className="flex gap-3 text-sm text-[#a0a0a0] leading-relaxed">
+                        <span className="mt-1 w-1.5 h-1.5 rounded-full bg-[#b0b0b0] flex-shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
-              <p className="text-gray-600 dark:text-gray-400 mb-4">{job.description}</p>
-              {job.highlights?.length > 0 && (
-                <ul className="space-y-2">
-                  {job.highlights.map((item) => (
-                    <li
-                      key={item}
-                      className="flex gap-3 text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
-                    >
-                      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-black dark:bg-white flex-shrink-0" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
             </div>
           ))}
         </div>

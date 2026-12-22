@@ -3,14 +3,13 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import ThemeToggle from './ThemeToggle';
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
 
   const navLinks = [
     { name: 'Home', href: '/' },
-    { name: 'About Me', href: '/AboutMe' },
+    { name: 'About', href: '/AboutMe' },
     { name: 'Projects', href: '/Projects' },
     { name: 'OJT Journey', href: '/OJT' },
     { name: 'Contact', href: '/Contacts' },
@@ -18,57 +17,50 @@ export default function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800">
-      <nav className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 py-4 flex items-center justify-between">
-        {/* Logo */}
+    <header className="sticky top-0 z-50 bg-[#0a0a0a]/90 backdrop-blur border-b border-white/10">
+      <nav className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-5 flex items-center justify-between">
         <Link
           href="/"
-          className="text-2xl font-bold text-black dark:text-white hover:text-gray-800 dark:hover:text-gray-200 transition-colors"
+          className="text-3xl font-black text-white tracking-tighter uppercase hover:none transition-none"
         >
-          Portfolio
+          Neo<span className="text-[#b0b0b0]">.</span>Dela<span className="text-[#b0b0b0]">.</span>Torre
         </Link>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-10">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
-              className="text-gray-700 dark:text-gray-300 font-medium hover:text-black dark:hover:text-white transition-colors duration-200 relative group"
+              className="text-xs font-bold text-white/60 uppercase tracking-widest hover:text-white transition-colors duration-200"
             >
               {link.name}
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-black dark:bg-white transition-all duration-300 group-hover:w-full"></span>
             </Link>
           ))}
-          <ThemeToggle />
         </div>
 
-        {/* Mobile Controls */}
         <div className="flex items-center gap-2 md:hidden">
-          <ThemeToggle />
           <button
-            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
+            className="p-2 hover:bg-white/10 rounded border border-white/20 transition-colors"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
           >
             {isOpen ? (
-              <X className="w-6 h-6 text-black dark:text-white" />
+              <X className="w-5 h-5 text-white" />
             ) : (
-              <Menu className="w-6 h-6 text-black dark:text-white" />
+              <Menu className="w-5 h-5 text-white" />
             )}
           </button>
         </div>
       </nav>
 
-      {/* Mobile Navigation */}
       {isOpen && (
-        <div className="md:hidden border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-black">
-          <div className="px-6 py-4 space-y-4">
+        <div className="md:hidden border-t border-white/10 bg-[#0a0a0a]">
+          <div className="px-6 py-6 space-y-3">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
-                className="block text-gray-700 dark:text-gray-300 font-medium hover:text-black dark:hover:text-white transition-colors py-2"
+                className="block text-xs font-bold text-white/60 uppercase tracking-widest hover:text-white transition-colors py-3 border-b border-white/5 last:border-0"
                 onClick={() => setIsOpen(false)}
               >
                 {link.name}
