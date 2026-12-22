@@ -110,12 +110,12 @@ export default function AboutMe() {
             </div>
 
             <div className="md:col-span-5 flex justify-center hidden md:block">
-              <div className="relative w-[320px] h-[480px] sm:w-[400px] sm:h-[600px] border-4 border-white/20">
+              <div className="relative w-[320px] h-[480px] sm:w-[400px] sm:h-[600px]">
                 <div className="absolute -top-6 -right-6 w-24 h-24 border-4 border-[#b0b0b0] rounded-full" />
                 <img
                   src="Gemini_Generated_Image_8mumwp8mumwp8mum.png"
                   alt="Profile"
-                  className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 border-2 border-white/10"
+                  className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 border-2 border-white/10 translate-y-[20%]"
                   style={{ objectPosition: '50% 60%' }}
                 />
               </div>
@@ -147,7 +147,7 @@ export default function AboutMe() {
             animate="visible"
             className="flex flex-col gap-16 w-full max-w-7xl mx-auto"
           >
-            <motion.div variants={staggerItem} whileHover={scaleHover} className="relative overflow-hidden">
+            <motion.div variants={staggerItem} whileHover={scaleHover} className="relative overflow-hidden border border-white/10 bg-white/5 p-8 rounded-none hover:border-white/30 transition-colors">
               <div className="relative z-10 text-center">
                 <span className="text-[12px] font-mono text-white/40 uppercase tracking-widest mb-4 block border-b border-white/10 pb-2 inline-block w-full">
                   01 /
@@ -172,7 +172,7 @@ export default function AboutMe() {
               </div>
             </motion.div>
 
-            <motion.div variants={staggerItem} whileHover={scaleHover} className="relative overflow-hidden">
+            <motion.div variants={staggerItem} whileHover={scaleHover} className="relative overflow-hidden border border-white/10 bg-white/5 p-8 rounded-none hover:border-white/30 transition-colors">
               <div className="relative z-10 text-center">
                 <span className="text-[12px] font-mono text-white/40 uppercase tracking-widest mb-4 block border-b border-white/10 pb-2 inline-block w-full">
                   02 /
@@ -199,7 +199,7 @@ export default function AboutMe() {
               </div>
             </motion.div>
 
-            <motion.div variants={staggerItem} whileHover={scaleHover} className="relative overflow-hidden">
+            <motion.div variants={staggerItem} whileHover={scaleHover} className="relative overflow-hidden border border-white/10 bg-white/5 p-8 rounded-none hover:border-white/30 transition-colors">
               <div className="relative z-10 text-center">
                 <span className="text-[12px] font-mono text-white/40 uppercase tracking-widest mb-4 block border-b border-white/10 pb-2 inline-block w-full">
                   03 /
@@ -222,7 +222,7 @@ export default function AboutMe() {
               </div>
             </motion.div>
 
-            <motion.div variants={staggerItem} whileHover={scaleHover} className="relative overflow-hidden mt-8">
+            <motion.div variants={staggerItem} whileHover={scaleHover} className="relative overflow-hidden mt-8 border border-white/10 bg-white/5 p-8 rounded-none hover:border-white/30 transition-colors">
               <div className="relative z-10 text-center">
                 <span className="text-[12px] font-mono text-white/40 uppercase tracking-widest mb-4 block border-b border-white/10 pb-2 inline-block w-full">
                   04 /
@@ -246,7 +246,7 @@ export default function AboutMe() {
               </div>
             </motion.div>
 
-            <motion.div variants={staggerItem} whileHover={scaleHover} className="relative overflow-hidden mt-8">
+            <motion.div variants={staggerItem} whileHover={scaleHover} className="relative overflow-hidden mt-8 border border-white/10 bg-white/5 p-8 rounded-none hover:border-white/30 transition-colors">
               <div className="relative z-10 text-center">
                 <span className="text-[12px] font-mono text-white/40 uppercase tracking-widest mb-4 block border-b border-white/10 pb-2 inline-block w-full">
                   05 /
