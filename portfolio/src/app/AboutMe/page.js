@@ -126,7 +126,7 @@ export default function AboutMe() {
 
       <MyJourney />
 
-      <div className="relative -mt-20 md:-mt-32">
+      <div className="relative mt-24 sm:mt-32">
         <TechStack />
       </div>
 

@@ -236,7 +236,7 @@ export default function OjtJourney() {
         </div>
       </section>
 
-      <section className="py-20 sm:py-28 border-y border-white/10">
+      <section className="py-24 sm:py-32 border-y border-white/10">
         <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
             <div>
@@ -299,7 +299,7 @@ export default function OjtJourney() {
               variants={staggerContainer}
               initial="hidden"
               animate="visible"
-              className="space-y-14"
+              className="space-y-20"
             >
               {journey.map((entry) => (
                 <motion.div

@@ -7,9 +7,9 @@ import Image from 'next/image';
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex flex-col justify-center px-6 pt-24 pb-12 overflow-hidden border-b border-white/10 max-w-7xl mx-auto">
+    <section className="relative min-h-screen flex flex-col justify-center px-6 pt-20 sm:pt-24 pb-12 sm:pb-20 overflow-hidden border-b border-white/10 max-w-7xl mx-auto">
       <div className="relative z-10 w-full flex flex-col">
-        <div className="relative flex flex-col md:flex-row justify-center md:justify-between items-center md:items-end w-full gap-8 md:gap-0 mt-12 md:mt-0">
+        <div className="relative flex flex-col md:flex-row justify-center md:justify-between items-center md:items-end w-full gap-12 sm:gap-20 mt-12 sm:mt-0">
           <h1 className="w-full text-left md:w-auto font-bold text-[20vw] md:text-[clamp(4rem,10vw,13rem)] leading-[0.85] tracking-tighter uppercase text-white z-10 -translate-x-[-40%] -translate-y-[70%]">
             Neo
           </h1>
@@ -35,7 +35,7 @@ export default function Hero() {
           </h1>
         </div>
 
-        <div className="mt-20 md:mt-32 flex flex-col md:flex-row justify-between items-start md:items-end w-full gap-6 md:gap-8">
+        <div className="mt-16 sm:mt-24 flex flex-col md:flex-row justify-between items-start md:items-end w-full gap-6 sm:gap-8">
           <div className="font-mono text-xs uppercase text-white/40 max-w-[200px] whitespace-pre-line">
             CREATIVE DEVELOPER BASED IN THE DIGITAL REALM
           </div>
