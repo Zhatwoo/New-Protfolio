@@ -31,7 +31,7 @@ export default function Contact() {
               I&apos;d love to hear from you.
             </p>
 
-            <div className="space-y-6">
+            <div className="space-y-8">
               <div className="flex items-start gap-4 border-l-4 border-white pl-4">
                 <div className="w-10 h-10 bg-[#0a0a0a] text-white rounded-none flex items-center justify-center flex-shrink-0 border border-white/10">
                   <Mail className="w-5 h-5 text-white" />

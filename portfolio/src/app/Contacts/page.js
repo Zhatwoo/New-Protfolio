@@ -85,7 +85,7 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-20 border-b border-white/10">
+      <section className="py-24 sm:py-32 border-t border-white/10">
         <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
@@ -186,7 +186,7 @@ export default function Contact() {
                 discussing new projects, creative ideas, or opportunities to be part of your vision.
               </p>
 
-              <div className="space-y-6">
+              <div className="space-y-8">
                 <div className="flex items-start gap-4 border-l-4 border-white pl-4">
                 <div className="w-10 h-10 bg-[#0a0a0a] text-white rounded-none flex items-center justify-center flex-shrink-0 border border-white/10">
                     <Mail className="w-5 h-5 text-white" />
