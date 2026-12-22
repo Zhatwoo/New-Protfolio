@@ -18,61 +18,63 @@ export default function Resume() {
 
   return (
     <main className="bg-[#0a0a0a] text-[#eaeaea] min-h-screen">
-      <section className="bg-[#0a0a0a] border-b border-white/10">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 py-16 sm:py-20">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-            <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              className="inline-block px-5 py-2 border-2 border-white bg-white text-black font-black text-xs uppercase tracking-widest mb-4 sm:mb-0"
-            >
-              Professional Resume
-            </motion.div>
+      <section className="bg-[#0a0a0a] border-b border-white/10 mb-16 sm:mb-20">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 py-24 sm:py-32">
+          <div className="flex flex-col items-center gap-12">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-center gap-8 sm:gap-12 text-center">
+              <motion.div
+                initial={{ opacity: 0, x: -40 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6 }}
+                className="inline-block px-5 py-2 border-2 border-white bg-white text-black font-black text-xs uppercase tracking-widest mb-8"
+              >
+                Professional Resume
+              </motion.div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
-              className="text-5xl sm:text-6xl font-black text-white leading-[0.9] tracking-tighter uppercase mb-3 sm:mb-0"
-            >
-              Curriculum Vitae
-            </motion.h1>
+              <motion.h1
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7 }}
+                className="text-5xl sm:text-6xl font-black text-white leading-[0.85] tracking-tighter uppercase mb-8"
+              >
+                Curriculum Vitae
+              </motion.h1>
+
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <button
+                  onClick={handleDownload}
+                  className="inline-flex items-center justify-center gap-2 px-10 py-5 bg-white text-black font-black text-sm uppercase tracking-widest border-2 border-black hover:bg-[#b0b0b0] transition-colors duration-300"
+                >
+                  <Download className="w-5 h-5" />
+                  Download PDF
+                </button>
+                <a
+                  href={encodeURI(RESUME_PDF)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-10 py-5 border-2 border-white text-white font-black text-sm uppercase tracking-widest hover:bg-white/10 transition-colors duration-300"
+                >
+                  <ExternalLink className="w-5 h-5" />
+                  Open in New Tab
+                </a>
+              </div>
+            </div>
 
             <motion.p
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              className="text-lg text-[#a0a0a0] max-w-2xl"
+              className="text-lg text-[#a0a0a0] leading-relaxed max-w-2xl text-center"
             >
               View my complete professional background, experience, and qualifications.
             </motion.p>
-
-            <div className="flex flex-col sm:flex-row gap-3">
-              <button
-                onClick={handleDownload}
-                className="inline-flex items-center justify-center gap-2 px-10 py-5 bg-white text-black font-black text-sm uppercase tracking-widest border-2 border-black hover:bg-[#b0b0b0] transition-colors duration-300"
-              >
-                <Download className="w-5 h-5" />
-                Download PDF
-              </button>
-              <a
-                href={encodeURI(RESUME_PDF)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-10 py-5 border-2 border-white text-white font-black text-sm uppercase tracking-widest hover:bg-white/10 transition-colors duration-300"
-              >
-                <ExternalLink className="w-5 h-5" />
-                Open in New Tab
-              </a>
-            </div>
           </div>
         </div>
       </section>
 
-      <section className="py-8 sm:py-12">
+      <section className="py-24 sm:py-32">
         <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
-          <div className="border-2 border-white/10 bg-white/5 rounded-none overflow-hidden">
+          <div className="border-2 border-white/10 bg-white/5 rounded-none overflow-hidden p-6 sm:p-8">
             <div className="relative bg-white/5">
               <div
                 className="w-full bg-[#0a0a0a]"
@@ -111,9 +113,9 @@ export default function Resume() {
               </div>
             </div>
 
-            <div className="mt-8 pt-8 border-t border-white/10">
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div className="text-center sm:text-left">
+            <div className="mt-20 pt-20 border-t border-white/10">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
+                <div>
                   <p className="text-sm text-[#a0a0a0] mb-1">Need a copy for your records?</p>
                   <p className="text-xs text-white/40">Download the PDF version for offline viewing or printing</p>
                 </div>

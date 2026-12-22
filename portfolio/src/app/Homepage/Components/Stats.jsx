@@ -32,13 +32,13 @@ export default function Stats() {
               whileHover={scaleHover}
               className="border border-white/10 bg-white/5 p-8 hover:border-white/30 transition-colors group"
             >
-              <div className="text-4xl font-black text-white mb-4 group-hover:text-[#b0b0b0] transition-colors">
+              <div className="text-5xl font-black text-white mb-6 group-hover:text-[#b0b0b0] transition-colors">
                 {stat.value}
               </div>
-              <div className="text-[10px] font-bold text-white/40 uppercase tracking-widest mb-2">
+              <div className="text-[10px] font-bold text-white/40 uppercase tracking-widest mb-4">
                 {stat.label}
               </div>
-              <div className="text-xs text-[#a0a0a0] leading-relaxed">{stat.desc}</div>
+              <div className="text-sm text-[#a0a0a0] leading-relaxed">{stat.desc}</div>
             </motion.div>
           ))}
         </motion.div>

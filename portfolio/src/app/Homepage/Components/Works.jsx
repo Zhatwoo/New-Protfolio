@@ -41,7 +41,7 @@ export default function Works() {
       <div className="absolute top-0 left-0 w-full h-[1px] bg-white/5" />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-20">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-16 sm:mb-20">
           <div>
             <h2 className="text-6xl sm:text-7xl font-black text-white leading-[0.9] tracking-tighter uppercase mb-4">
               Curated Digital{' '}
@@ -63,7 +63,7 @@ export default function Works() {
           variants={staggerContainer}
           initial="hidden"
           animate="visible"
-          className="grid grid-cols-1 lg:grid-cols-3 gap-12"
+          className="grid grid-cols-1 lg:grid-cols-3 gap-12 sm:gap-16"
         >
           {projects.map((project) => (
             <motion.div
@@ -101,14 +101,14 @@ export default function Works() {
                 </div>
               </div>
 
-              <div className="p-6">
-                <h3 className="text-2xl font-black text-white uppercase tracking-tighter mb-3 group-hover:text-[#b0b0b0] transition-colors">
+              <div className="p-8">
+                <h3 className="text-2xl font-black text-white uppercase tracking-tighter mb-6 group-hover:text-[#b0b0b0] transition-colors">
                   {project.title}
                 </h3>
-                <p className="text-[#a0a0a0] text-sm leading-relaxed mb-6 line-clamp-3">
+                <p className="text-[#a0a0a0] text-sm leading-relaxed mb-8 line-clamp-3">
                   {project.description}
                 </p>
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-wrap gap-4 mb-10">
                   {project.tags.map((tag, index) => (
                     <span
                       key={index}

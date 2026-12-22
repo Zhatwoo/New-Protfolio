@@ -248,7 +248,7 @@ export default function Projects() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-20 border-b border-white/10">
+      <section className="py-24 sm:py-32 border-t border-white/10">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <motion.div
             variants={staggerContainer}
@@ -273,7 +273,7 @@ export default function Projects() {
                 </div>
 
                 <div className="p-8">
-                  <h3 className="text-2xl font-black text-white uppercase tracking-tighter mb-4 group-hover:text-[#b0b0b0] transition-colors">
+                  <h3 className="text-2xl font-black text-white uppercase tracking-tighter mb-6 group-hover:text-[#b0b0b0] transition-colors">
                     {project.title}
                   </h3>
 
@@ -281,7 +281,7 @@ export default function Projects() {
                     {project.description}
                   </p>
 
-                  <div className="flex flex-wrap gap-3 mb-8">
+                  <div className="flex flex-wrap gap-4 mb-10">
                     {project.tags.map((tag, index) => (
                       <span
                         key={index}
