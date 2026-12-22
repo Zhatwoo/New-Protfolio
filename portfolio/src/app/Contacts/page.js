@@ -188,9 +188,9 @@ export default function Contact() {
 
               <div className="space-y-6">
                 <div className="flex items-start gap-4 border-l-4 border-white pl-4">
-                  <div className="w-10 h-10 bg-white text-black rounded-none flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-5 h-5" />
-                  </div>
+                <div className="w-10 h-10 bg-[#0a0a0a] text-white rounded-none flex items-center justify-center flex-shrink-0 border border-white/10">
+                    <Mail className="w-5 h-5 text-white" />
+                </div>
                   <div>
                     <h3 className="text-lg font-bold text-white mb-1 uppercase tracking-widest">Email</h3>
                     <a
@@ -203,9 +203,9 @@ export default function Contact() {
                 </div>
 
                 <div className="flex items-start gap-4 border-l-4 border-white pl-4">
-                  <div className="w-10 h-10 bg-white text-black rounded-none flex items-center justify-center flex-shrink-0">
-                    <Phone className="w-5 h-5" />
-                  </div>
+                <div className="w-10 h-10 bg-[#0a0a0a] text-white rounded-none flex items-center justify-center flex-shrink-0 border border-white/10">
+                    <Phone className="w-5 h-5 text-white" />
+                </div>
                   <div>
                     <h3 className="text-lg font-bold text-white mb-1 uppercase tracking-widest">Phone</h3>
                     <a
@@ -218,9 +218,9 @@ export default function Contact() {
                 </div>
 
                 <div className="flex items-start gap-4 border-l-4 border-white pl-4">
-                  <div className="w-10 h-10 bg-white text-black rounded-none flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-5 h-5" />
-                  </div>
+                <div className="w-10 h-10 bg-[#0a0a0a] text-white rounded-none flex items-center justify-center flex-shrink-0 border border-white/10">
+                    <MapPin className="w-5 h-5 text-white" />
+                </div>
                   <div>
                     <h3 className="text-lg font-bold text-white mb-1 uppercase tracking-widest">Location</h3>
                     <p className="text-[#a0a0a0]">
