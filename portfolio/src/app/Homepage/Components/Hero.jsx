@@ -10,7 +10,7 @@ export default function Hero() {
     <section className="relative min-h-screen flex flex-col justify-center px-6 pt-24 pb-12 overflow-hidden border-b border-white/10 max-w-7xl mx-auto">
       <div className="relative z-10 w-full flex flex-col">
         <div className="relative flex flex-col md:flex-row justify-center md:justify-between items-center md:items-end w-full gap-8 md:gap-0 mt-12 md:mt-0">
-          <h1 className="w-full text-left md:w-auto font-bold text-[20vw] md:text-[clamp(4rem,10vw,13rem)] leading-[0.85] tracking-tighter uppercase text-white z-10 translate-x-[50%] -translate-y-[70%]">
+          <h1 className="w-full text-left md:w-auto font-bold text-[20vw] md:text-[clamp(4rem,10vw,13rem)] leading-[0.85] tracking-tighter uppercase text-white z-10 -translate-x-[-40%] -translate-y-[70%]">
             Neo
           </h1>
           <div className="relative md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-[40%] w-[75vw] max-w-[320px] aspect-[3/4] md:w-[360px] md:h-[460px] z-20 grayscale hover:grayscale-0 transition-all duration-700 shrink-0">
@@ -30,7 +30,7 @@ export default function Hero() {
               EST. 2025 / Portfolio
             </div>
           </div>
-          <h1 className="w-full text-right md:w-auto font-bold text-[20vw] md:text-[clamp(4rem,10vw,13rem)] leading-[0.85] tracking-tighter uppercase text-white md:ml-auto z-10 translate-y-[40%]">
+          <h1 className="w-full text-right md:w-auto font-bold text-[20vw] md:text-[clamp(4rem,10vw,13rem)] leading-[0.85] tracking-tighter uppercase text-white md:ml-auto z-10 translate-x-[5%] translate-y-[30%]">
             Dela Torre
           </h1>
         </div>
