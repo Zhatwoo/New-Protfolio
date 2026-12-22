@@ -28,27 +28,34 @@ export default function Education() {
   ];
 
   return (
-    <section className="py-20 sm:py-32 bg-white dark:bg-black">
-      <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
-        <h2 className="text-4xl sm:text-5xl font-bold text-black dark:text-white mb-16">Education</h2>
+    <section className="py-24 sm:py-32 bg-[#0a0a0a] text-[#eaeaea] border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div className="mb-16">
+          <h2 className="text-5xl sm:text-6xl font-black text-white leading-[0.9] tracking-tighter uppercase mb-4">
+            Education
+          </h2>
+          <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest border-l-4 border-white inline-block pl-3">
+            Academic background
+          </p>
+        </div>
 
         <div className="space-y-8">
           {education.map((edu, index) => (
             <div
               key={index}
-              className="bg-gray-50 dark:bg-gray-900 p-8 rounded-xl border border-gray-200 dark:border-gray-800 hover:shadow-lg transition-shadow"
+              className="border border-white/10 bg-white/5 p-8 rounded-none hover:border-white/30 transition-colors group"
             >
               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-4">
                 <div>
-                  <h3 className="text-2xl font-bold text-black dark:text-white">{edu.degree}</h3>
-                  <p className="text-lg text-gray-600 dark:text-gray-400 mt-1">{edu.institution}</p>
+                  <h3 className="text-2xl font-black text-white uppercase tracking-tighter">{edu.degree}</h3>
+                  <p className="text-[#b0b0b0] text-sm font-bold uppercase tracking-widest mt-1">{edu.institution}</p>
                 </div>
-                <span className="text-sm font-semibold text-gray-500 dark:text-gray-400 mt-2 sm:mt-0">
+                <span className="text-[10px] font-black text-white uppercase tracking-widest border border-white/20 px-3 py-1">
                   {edu.period}
                 </span>
               </div>
               {edu.description && (
-                <p className="text-gray-600 dark:text-gray-400">{edu.description}</p>
+                <p className="text-[#a0a0a0] leading-relaxed">{edu.description}</p>
               )}
             </div>
           ))}

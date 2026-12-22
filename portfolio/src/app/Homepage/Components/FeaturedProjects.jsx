@@ -2,6 +2,8 @@
 
 import Link from 'next/link';
 import { ExternalLink, Github } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { staggerContainer, staggerItem, scaleHover } from '../../Components/motion';
 
 const projects = [
   {
@@ -38,90 +40,87 @@ const projects = [
 
 export default function FeaturedProjects() {
   return (
-    <section id="projects" className="py-20 sm:py-32 bg-white dark:bg-black">
-      <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold text-black dark:text-white mb-4">
+    <section id="projects" className="py-24 sm:py-32 bg-[#0a0a0a] text-[#eaeaea] border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div className="text-center mb-20">
+          <h2 className="text-5xl sm:text-6xl font-black text-white leading-[0.9] tracking-tighter uppercase mb-4">
             Featured Projects
           </h2>
-          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            Showcasing my best work and innovative solutions I've built for clients and personal projects.
+          <p className="text-[#a0a0a0] text-sm font-bold uppercase tracking-widest border-l-4 border-white inline-block pl-3">
+            Showcasing my best work
           </p>
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          animate="visible"
+          className="grid grid-cols-1 md:grid-cols-3 gap-8"
+        >
           {projects.map((project) => (
-            <div
+            <motion.div
               key={project.id}
-              className="group bg-white dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-2"
+              variants={staggerItem}
+              whileHover={scaleHover}
+              className="group relative border-2 border-white/10 bg-white/5 rounded-none overflow-hidden transition-all duration-300 hover:border-white/40"
             >
-              {/* Project Image */}
-              <div className="relative h-56 overflow-hidden bg-gray-100 dark:bg-gray-900">
+              <div className="relative h-64 overflow-hidden bg-white/5">
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
-                {/* Overlay */}
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-300 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100">
+                <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-300" />
+                <div className="absolute top-4 left-4 z-10 flex gap-2">
                   <Link
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 bg-white text-black rounded-full hover:bg-gray-200 transition-colors"
-                    title="View Project"
+                    className="p-2 bg-white text-black font-black text-xs uppercase tracking-widest border-b-2 border-black hover:bg-[#b0b0b0] transition-colors"
                   >
-                    <ExternalLink className="w-5 h-5" />
+                    View
                   </Link>
                   {project.github !== '#' && (
                     <Link
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-3 bg-white text-black rounded-full hover:bg-gray-200 transition-colors"
-                      title="View Code"
+                      className="p-2 bg-white text-black font-black text-xs uppercase tracking-widest border-b-2 border-black hover:bg-[#b0b0b0] transition-colors"
                     >
-                      <Github className="w-5 h-5" />
+                      Code
                     </Link>
                   )}
                 </div>
               </div>
 
-              {/* Project Content */}
               <div className="p-6">
-                <h3 className="text-xl font-bold text-black dark:text-white mb-2 group-hover:text-gray-800 dark:group-hover:text-gray-200 transition-colors">
+                <h3 className="text-2xl font-black text-white uppercase tracking-tighter mb-3 group-hover:text-[#b0b0b0] transition-colors">
                   {project.title}
                 </h3>
-                <p className="text-gray-600 dark:text-gray-400 text-sm mb-4 line-clamp-2">
+                <p className="text-[#a0a0a0] text-sm leading-relaxed mb-6 line-clamp-3">
                   {project.description}
                 </p>
-
-                {/* Tags */}
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-3">
                   {project.tags.map((tag, index) => (
                     <span
                       key={index}
-                      className="px-3 py-1 bg-gray-100 dark:bg-gray-900 text-gray-700 dark:text-gray-300 text-xs font-semibold rounded-full border border-gray-200 dark:border-gray-800 hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors"
+                      className="px-3 py-1.5 border border-white/10 text-[#a0a0a0] text-xs font-bold uppercase tracking-widest bg-white/5 hover:border-white/30 hover:text-white transition-colors"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
-        {/* View All Projects CTA */}
-        <div className="mt-16 text-center">
+        <div className="mt-20 text-center">
           <Link
             href="/Projects"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-black dark:bg-white text-white dark:text-black font-semibold rounded-lg hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors duration-300 group"
+            className="inline-flex items-center gap-2 px-10 py-5 border-2 border-white text-white font-black text-sm uppercase tracking-widest hover:bg-white/10 transition-colors duration-300"
           >
-            View All Projects
-            <ExternalLink className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            View All Projects <ExternalLink className="w-5 h-5" />
           </Link>
         </div>
       </div>
