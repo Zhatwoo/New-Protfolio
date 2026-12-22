@@ -110,12 +110,12 @@ export default function AboutMe() {
             </div>
 
             <div className="md:col-span-5 flex justify-center hidden md:block">
-              <div className="relative w-[320px] h-[480px] sm:w-[400px] sm:h-[600px] border-4 border-white/20">
+              <div className="relative w-[320px] h-[480px] sm:w-[400px] sm:h-[600px]">
                 <div className="absolute -top-6 -right-6 w-24 h-24 border-4 border-[#b0b0b0] rounded-full" />
                 <img
                   src="Gemini_Generated_Image_8mumwp8mumwp8mum.png"
                   alt="Profile"
-                  className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 border-2 border-white/10"
+                  className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 border-2 border-white/10 translate-y-[20%]"
                   style={{ objectPosition: '50% 60%' }}
                 />
               </div>
@@ -129,6 +129,151 @@ export default function AboutMe() {
       <div className="relative mt-24 sm:mt-32">
         <TechStack />
       </div>
+
+      <section className="py-24 sm:py-32 border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+          <div className="mb-16">
+            <h3 className="text-4xl sm:text-5xl font-black text-white leading-[0.9] tracking-tighter uppercase mb-4">
+              Services to Offer
+            </h3>
+            <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest border-l-4 border-white inline-block pl-3">
+              What I do
+            </p>
+          </div>
+
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            animate="visible"
+            className="flex flex-col gap-16 w-full max-w-7xl mx-auto"
+          >
+            <motion.div variants={staggerItem} whileHover={scaleHover} className="relative overflow-hidden border border-white/10 bg-white/5 p-8 rounded-none hover:border-white/30 transition-colors">
+              <div className="relative z-10 text-center">
+                <span className="text-[12px] font-mono text-white/40 uppercase tracking-widest mb-4 block border-b border-white/10 pb-2 inline-block w-full">
+                  01 /
+                </span>
+                <h4 className="text-2xl font-black text-white uppercase tracking-tighter mb-4">
+                  Frontend Web Development
+                </h4>
+                <ul className="space-y-3 text-[#a0a0a0] text-sm leading-relaxed mb-6">
+                  <li>• Business websites</li>
+                  <li>• Portfolio websites</li>
+                  <li>• Landing pages</li>
+                  <li>• Responsive web applications</li>
+                  <li>• Dashboard UI</li>
+                  <li>• Website redesign and optimization</li>
+                </ul>
+                <div className="flex flex-wrap justify-center gap-2">
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">React</span>
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Next.js</span>
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">JavaScript</span>
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Tailwind CSS</span>
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div variants={staggerItem} whileHover={scaleHover} className="relative overflow-hidden border border-white/10 bg-white/5 p-8 rounded-none hover:border-white/30 transition-colors">
+              <div className="relative z-10 text-center">
+                <span className="text-[12px] font-mono text-white/40 uppercase tracking-widest mb-4 block border-b border-white/10 pb-2 inline-block w-full">
+                  02 /
+                </span>
+                <h4 className="text-2xl font-black text-white uppercase tracking-tighter mb-4">
+                  Full-Stack Web Development
+                </h4>
+                <ul className="space-y-3 text-[#a0a0a0] text-sm leading-relaxed mb-6">
+                  <li>• CRUD applications</li>
+                  <li>• Admin management systems</li>
+                  <li>• Authentication and user accounts</li>
+                  <li>• Database integration</li>
+                  <li>• Inventory management systems</li>
+                  <li>• Basic SaaS applications</li>
+                </ul>
+                <div className="flex flex-wrap justify-center gap-2">
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Next.js</span>
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Node.js</span>
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Express.js</span>
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Supabase</span>
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Firebase</span>
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">PostgreSQL</span>
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div variants={staggerItem} whileHover={scaleHover} className="relative overflow-hidden border border-white/10 bg-white/5 p-8 rounded-none hover:border-white/30 transition-colors">
+              <div className="relative z-10 text-center">
+                <span className="text-[12px] font-mono text-white/40 uppercase tracking-widest mb-4 block border-b border-white/10 pb-2 inline-block w-full">
+                  03 /
+                </span>
+                <h4 className="text-2xl font-black text-white uppercase tracking-tighter mb-4">
+                  Mobile App Development
+                </h4>
+                <ul className="space-y-3 text-[#a0a0a0] text-sm leading-relaxed mb-6">
+                  <li>• Business mobile applications</li>
+                  <li>• Inventory tracking apps</li>
+                  <li>• Data collection applications</li>
+                  <li>• Login and registration systems</li>
+                  <li>• Database-connected mobile apps</li>
+                </ul>
+                <div className="flex flex-wrap justify-center gap-2">
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Flutter</span>
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Dart</span>
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Firebase</span>
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div variants={staggerItem} whileHover={scaleHover} className="relative overflow-hidden mt-8 border border-white/10 bg-white/5 p-8 rounded-none hover:border-white/30 transition-colors">
+              <div className="relative z-10 text-center">
+                <span className="text-[12px] font-mono text-white/40 uppercase tracking-widest mb-4 block border-b border-white/10 pb-2 inline-block w-full">
+                  04 /
+                </span>
+                <h4 className="text-2xl font-black text-white uppercase tracking-tighter mb-4">
+                  IoT and Embedded Systems Development
+                </h4>
+                <ul className="space-y-3 text-[#a0a0a0] text-sm leading-relaxed mb-6">
+                  <li>• Sensor monitoring systems</li>
+                  <li>• ESP32-based projects</li>
+                  <li>• Arduino automation</li>
+                  <li>• Raspberry Pi integration</li>
+                  <li>• Hardware-to-web dashboard integration</li>
+                </ul>
+                <div className="flex flex-wrap justify-center gap-2">
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Arduino</span>
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">ESP32</span>
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Raspberry Pi</span>
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Circuits</span>
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div variants={staggerItem} whileHover={scaleHover} className="relative overflow-hidden mt-8 border border-white/10 bg-white/5 p-8 rounded-none hover:border-white/30 transition-colors">
+              <div className="relative z-10 text-center">
+                <span className="text-[12px] font-mono text-white/40 uppercase tracking-widest mb-4 block border-b border-white/10 pb-2 inline-block w-full">
+                  05 /
+                </span>
+                <h4 className="text-2xl font-black text-white uppercase tracking-tighter mb-4">
+                  UI Implementation and Website Maintenance
+                </h4>
+                <ul className="space-y-3 text-[#a0a0a0] text-sm leading-relaxed mb-6">
+                  <li>• Figma to React/Next.js conversion</li>
+                  <li>• Existing website improvements</li>
+                  <li>• Component development</li>
+                  <li>• Bug fixing</li>
+                  <li>• Deployment and hosting</li>
+                </ul>
+                <div className="flex flex-wrap justify-center gap-2">
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Figma</span>
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">React</span>
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Next.js</span>
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Tailwind CSS</span>
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Git</span>
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Vercel</span>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
 
       <section className="py-24 sm:py-32 border-t border-white/10">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
