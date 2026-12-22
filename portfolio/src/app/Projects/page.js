@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { ExternalLink, Github } from 'lucide-react';
 import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { staggerContainer, staggerItem, scaleHover } from '../Components/motion';
 
 const projects = [
   {
@@ -138,7 +140,6 @@ const projects = [
   },
 ];
 
-// Fallback Link Component - tries primary URL first, falls back if it fails
 function FallbackLink({ primaryUrl, fallbackUrl, className, children }) {
   const [isLoading, setIsLoading] = useState(false);
 
@@ -146,7 +147,6 @@ function FallbackLink({ primaryUrl, fallbackUrl, className, children }) {
     e.preventDefault();
     setIsLoading(true);
 
-    // Try to check if primary URL is accessible using a hidden iframe
     return new Promise((resolve) => {
       const iframe = document.createElement('iframe');
       iframe.style.display = 'none';
@@ -154,10 +154,10 @@ function FallbackLink({ primaryUrl, fallbackUrl, className, children }) {
       iframe.style.height = '0';
       iframe.style.position = 'absolute';
       iframe.style.left = '-9999px';
-      
+
       let resolved = false;
-      const timeout = 3000; // 3 second timeout
-      
+      const timeout = 3000;
+
       const cleanup = () => {
         if (!resolved) {
           resolved = true;
@@ -167,8 +167,7 @@ function FallbackLink({ primaryUrl, fallbackUrl, className, children }) {
           setIsLoading(false);
         }
       };
-      
-      // If iframe loads successfully, open primary URL
+
       iframe.onload = () => {
         if (!resolved) {
           cleanup();
@@ -176,8 +175,7 @@ function FallbackLink({ primaryUrl, fallbackUrl, className, children }) {
           resolve();
         }
       };
-      
-      // If iframe fails to load, use fallback
+
       iframe.onerror = () => {
         if (!resolved) {
           cleanup();
@@ -185,20 +183,15 @@ function FallbackLink({ primaryUrl, fallbackUrl, className, children }) {
           resolve();
         }
       };
-      
-      // Timeout fallback - if iframe doesn't load in time, use fallback
+
       setTimeout(() => {
         if (!resolved) {
           cleanup();
-          // Try primary first, but if it seems unreliable, use fallback
-          // For now, we'll try primary and if user sees 404, they know to try again
-          // Or we can default to fallback on timeout
           window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
           resolve();
         }
       }, timeout);
-      
-      // Set iframe source to test the URL
+
       iframe.src = primaryUrl;
       document.body.appendChild(iframe);
     });
@@ -217,75 +210,95 @@ function FallbackLink({ primaryUrl, fallbackUrl, className, children }) {
 
 export default function Projects() {
   return (
-    <main className="bg-white dark:bg-black">
-      {/* Hero Section */}
-      <section className="min-h-[60vh] bg-gradient-to-b from-white via-gray-50 to-white dark:from-black dark:via-gray-950 dark:to-black flex items-center justify-center py-20 sm:py-32">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
-          <div className="inline-block px-4 py-2 bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-full mb-6">
-            <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">My Work</span>
-          </div>
+    <main className="bg-[#0a0a0a] text-[#eaeaea] min-h-screen">
+      <section className="min-h-[60vh] bg-[#0a0a0a] flex items-center justify-center relative overflow-hidden">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-0 right-0 w-[500px] h-[500px] border-4 border-white/10 rounded-full" />
+        </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6 leading-tight">
+        <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 py-20 sm:py-32 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="inline-block px-5 py-2 border-2 border-white bg-white text-black font-black text-xs uppercase tracking-widest mb-8"
+          >
+            My Work
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="text-5xl sm:text-7xl lg:text-8xl font-black text-white leading-[0.9] tracking-tighter uppercase mb-8"
+          >
             Projects & Portfolio
-          </h1>
+          </motion.h1>
 
-          <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-400 mb-8 max-w-3xl mx-auto leading-relaxed">
+          <motion.p
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-lg sm:text-xl text-[#a0a0a0] leading-relaxed max-w-2xl mx-auto mb-10"
+          >
             Explore my collection of projects showcasing my expertise in full-stack development,
             modern web technologies, and innovative solutions. Each project demonstrates different
             aspects of my skills and problem-solving approach.
-          </p>
+          </motion.p>
         </div>
       </section>
 
-      {/* Projects Grid */}
-      <section className="py-12 sm:py-20 bg-white dark:bg-black">
+      <section className="py-12 sm:py-20 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            animate="visible"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12"
+          >
             {projects.map((project) => (
-              <div
+              <motion.div
                 key={project.id}
-                className="group bg-white dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-2"
+                variants={staggerItem}
+                whileHover={scaleHover}
+                className="group relative border border-white/10 bg-white/5 rounded-none overflow-hidden transition-colors duration-300 hover:border-white/30"
               >
-                {/* Project Thumbnail */}
-                <div className="relative h-56 overflow-hidden bg-gray-100 dark:bg-gray-900">
+                <div className="relative h-64 overflow-hidden bg-white/5">
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-300" />
                 </div>
 
-                {/* Project Content */}
-                <div className="p-6">
-                  <h3 className="text-xl font-bold text-black dark:text-white mb-3 group-hover:text-gray-800 dark:group-hover:text-gray-200 transition-colors">
+                <div className="p-8">
+                  <h3 className="text-2xl font-black text-white uppercase tracking-tighter mb-4 group-hover:text-[#b0b0b0] transition-colors">
                     {project.title}
                   </h3>
 
-                  <p className="text-gray-600 dark:text-gray-400 text-sm mb-4 line-clamp-3 leading-relaxed">
+                  <p className="text-[#a0a0a0] text-sm leading-relaxed mb-8 line-clamp-3">
                     {project.description}
                   </p>
 
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-2 mb-6">
+                  <div className="flex flex-wrap gap-3 mb-8">
                     {project.tags.map((tag, index) => (
                       <span
                         key={index}
-                        className="px-3 py-1 bg-gray-100 dark:bg-gray-900 text-gray-700 dark:text-gray-300 text-xs font-semibold rounded-full border border-gray-200 dark:border-gray-800"
+                        className="px-3 py-1.5 border border-white/10 text-[#a0a0a0] text-[10px] font-bold uppercase tracking-widest bg-white/5 hover:border-white/30 hover:text-white transition-colors"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
 
-                  {/* Action Buttons */}
                   <div className="flex flex-wrap gap-3">
                     {project.liveDemo !== '#' && (
                       project.fallbackDemo ? (
                         <FallbackLink
                           primaryUrl={project.liveDemo}
                           fallbackUrl={project.fallbackDemo}
-                          className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-black dark:bg-white text-white dark:text-black text-sm font-semibold rounded-lg hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors duration-300 group/btn disabled:opacity-50"
+                          className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-black text-sm uppercase tracking-widest border-2 border-black hover:bg-[#b0b0b0] transition-colors duration-300 group/btn disabled:opacity-50"
                         >
                           <ExternalLink className="w-4 h-4 group-hover/btn:translate-x-0.5 transition-transform" />
                           Live Demo
@@ -295,7 +308,7 @@ export default function Projects() {
                           href={project.liveDemo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-black dark:bg-white text-white dark:text-black text-sm font-semibold rounded-lg hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors duration-300 group/btn"
+                          className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-black text-sm uppercase tracking-widest border-2 border-black hover:bg-[#b0b0b0] transition-colors duration-300 group/btn"
                         >
                           <ExternalLink className="w-4 h-4 group-hover/btn:translate-x-0.5 transition-transform" />
                           Live Demo
@@ -308,7 +321,7 @@ export default function Projects() {
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 border-2 border-gray-300 dark:border-gray-700 text-black dark:text-white text-sm font-semibold rounded-lg hover:border-black dark:hover:border-white hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors duration-300 group/btn"
+                        className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-white text-white font-black text-sm uppercase tracking-widest hover:bg-white/10 transition-colors duration-300 group/btn"
                       >
                         <Github className="w-4 h-4" />
                         GitHub
@@ -316,32 +329,38 @@ export default function Projects() {
                     )}
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 sm:py-32 bg-black dark:bg-gray-950 text-white border-t border-transparent dark:border-gray-800">
+      <section className="py-24 sm:py-32 bg-black text-white border-t border-white/10">
         <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
-          <h2 className="text-4xl sm:text-5xl font-bold mb-6">
+          <motion.h2
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-5xl sm:text-6xl font-black text-white leading-[0.9] tracking-tighter uppercase mb-6"
+          >
             Have a Project in Mind?
-          </h2>
-          <p className="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">
-            I'm always interested in working on exciting new projects.
-            Let's discuss how we can bring your ideas to life!
-          </p>
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-lg text-[#a0a0a0] leading-relaxed max-w-2xl mx-auto mb-10"
+          >
+            I&apos;m always interested in working on exciting new projects.
+            Let&apos;s discuss how we can bring your ideas to life!
+          </motion.p>
           <Link
             href="/Contacts"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-semibold rounded-lg hover:bg-gray-200 transition-colors duration-300 group"
+            className="inline-flex items-center gap-2 px-10 py-5 bg-white text-black font-black text-sm uppercase tracking-widest border-2 border-black hover:bg-[#b0b0b0] transition-colors duration-300"
           >
-            Get In Touch
-            <ExternalLink className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            Get In Touch <ExternalLink className="w-5 h-5" />
           </Link>
         </div>
       </section>
     </main>
   );
 }
-

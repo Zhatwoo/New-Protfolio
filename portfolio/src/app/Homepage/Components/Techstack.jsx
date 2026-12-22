@@ -22,6 +22,8 @@ import {
   SiDart,
 } from 'react-icons/si';
 import { FiCpu } from 'react-icons/fi';
+import { motion } from 'framer-motion';
+import { staggerContainer, staggerItem, scaleHover } from '../../Components/motion';
 
 function Esp32Icon({ size = 24, color = 'currentColor', className = '' }) {
   return (
@@ -97,48 +99,61 @@ export default function TechStack() {
   const { resolvedTheme } = useTheme();
 
   return (
-    <section id="techstack" className="py-20 sm:py-32 bg-white dark:bg-black">
-      <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold text-black dark:text-white mb-4">Technical Skills</h2>
-          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            I work with modern technologies to build scalable, efficient, user-friendly applications and tools.
-          </p>
+    <section id="techstack" className="py-24 sm:py-32 bg-[#0a0a0a] text-[#eaeaea] border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-16">
+          <div>
+            <h2 className="text-5xl sm:text-6xl font-black text-white leading-[0.9] tracking-tighter uppercase mb-2">
+              Technical Skills
+            </h2>
+            <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest border-l-4 border-white inline-block pl-3">
+              I work with modern technologies
+            </p>
+          </div>
         </div>
 
-        {/* Tech Stack Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
-          {techStack.map((stack, index) => (
-            <div key={index} className="group">
-              {/* Category Title */}
-              <h3 className="text-xl font-bold text-black dark:text-white mb-8 flex items-center">
-                <span className="w-1 h-8 bg-black dark:bg-white rounded mr-3"></span>
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          animate="visible"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+        >
+          {techStack.map((stack) => (
+            <motion.div
+              key={stack.category}
+              variants={staggerItem}
+              whileHover={scaleHover}
+              className="relative border border-white/10 bg-white/5 p-8 rounded-none transition-colors duration-300 group hover:border-white/30"
+            >
+              <div className="absolute top-4 left-4 w-px h-[40px] bg-white/20" />
+              <h3 className="text-xl font-black text-white uppercase tracking-widest mb-6 border-b border-white/10 pb-3">
                 {stack.category}
               </h3>
 
-              {/* Technologies Grid */}
               <div className="grid grid-cols-2 gap-4">
                 {stack.technologies.map((tech, techIndex) => {
                   const IconComponent = tech.icon;
                   return (
-                    <div
+                    <motion.div
                       key={techIndex}
-                      className="flex flex-col items-center justify-center p-6 bg-gray-50 dark:bg-gray-900 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 cursor-pointer border border-gray-200 dark:border-gray-800"
+                      whileHover={scaleHover}
+                      className="flex flex-col items-center justify-center p-4 border border-white/10 bg-white/5 rounded-none transition-colors hover:border-white/30 hover:bg-white/10"
                     >
                       <IconComponent
-                        size={40}
+                        size={32}
                         color={resolvedTheme === 'dark' && tech.darkColor ? tech.darkColor : tech.color}
                         className="mb-3"
                       />
-                      <span className="text-sm font-semibold text-gray-800 dark:text-gray-200 text-center">{tech.name}</span>
-                    </div>
+                      <span className="text-[10px] font-black text-white uppercase tracking-widest leading-tight">
+                        {tech.name}
+                      </span>
+                    </motion.div>
                   );
                 })}
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
