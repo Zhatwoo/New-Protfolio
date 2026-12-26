@@ -1,6 +1,7 @@
 'use client';
 
-import { useTheme } from '../../Components/ThemeProvider';
+import { useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   SiReact,
   SiNextdotjs,
@@ -22,8 +23,7 @@ import {
   SiDart,
 } from 'react-icons/si';
 import { FiCpu } from 'react-icons/fi';
-import { motion } from 'framer-motion';
-import { staggerContainer, staggerItem, scaleHover } from '../../Components/motion';
+import Reveal from '../../Components/Reveal';
 
 function Esp32Icon({ size = 24, color = 'currentColor', className = '' }) {
   return (
@@ -38,6 +38,7 @@ function Esp32Icon({ size = 24, color = 'currentColor', className = '' }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
+      aria-hidden="true"
     >
       <rect x="2" y="3" width="20" height="18" rx="2" ry="2" />
       <path d="M7 7v10" />
@@ -54,106 +55,169 @@ function Esp32Icon({ size = 24, color = 'currentColor', className = '' }) {
 const techStack = [
   {
     category: 'Frontend',
+    blurb: 'Interfaces, design systems, and cross-platform mobile UI.',
     technologies: [
       { name: 'React', icon: SiReact, color: '#61DAFB' },
-      { name: 'Next.js', icon: SiNextdotjs, color: '#000000', darkColor: '#FFFFFF' },
+      { name: 'Next.js', icon: SiNextdotjs, color: '#FFFFFF' },
       { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#06B6D4' },
       { name: 'JavaScript', icon: SiJavascript, color: '#F7DF1E' },
-      { name: 'Flutter', icon: SiFlutter, color: '#02569B' },
+      { name: 'Flutter', icon: SiFlutter, color: '#54C5F8' },
       { name: 'Dart', icon: SiDart, color: '#0175C2' },
     ],
   },
   {
     category: 'Backend',
+    blurb: 'APIs, authentication, and data layers for production apps.',
     technologies: [
       { name: 'Node.js', icon: SiNodedotjs, color: '#339933' },
-      { name: 'Express.js', icon: SiExpress, color: '#000000', darkColor: '#FFFFFF' },
+      { name: 'Express.js', icon: SiExpress, color: '#FFFFFF' },
       { name: 'Supabase', icon: SiSupabase, color: '#3ECF8E' },
       { name: 'Firebase', icon: SiFirebase, color: '#FFCA28' },
-      { name: 'PostgreSQL', icon: SiPostgresql, color: '#336791' },
+      { name: 'PostgreSQL', icon: SiPostgresql, color: '#6B9BC3' },
     ],
   },
   {
     category: 'Tools & Deployment',
+    blurb: 'Design handoff, version control, and shipping to the edge.',
     technologies: [
       { name: 'Git', icon: SiGit, color: '#F1502F' },
       { name: 'Figma', icon: SiFigma, color: '#F24E1E' },
-      { name: 'Vercel', icon: SiVercel, color: '#000000', darkColor: '#FFFFFF' },
+      { name: 'Vercel', icon: SiVercel, color: '#FFFFFF' },
       { name: 'AWS', icon: SiAmazon, color: '#FF9900' },
       { name: 'AutoCAD', icon: SiAutodesk, color: '#0696D7' },
     ],
   },
   {
     category: 'Hardware',
+    blurb: 'Prototyping sensors, actuators, and hardware-to-web dashboards.',
     technologies: [
-      { name: 'Arduino', icon: SiArduino, color: '#00979D' },
+      { name: 'Arduino', icon: SiArduino, color: '#00A6A8' },
       { name: 'ESP32', icon: Esp32Icon, color: '#6CC24A' },
-      { name: 'Circuits', icon: FiCpu, color: '#4B5563', darkColor: '#9CA3AF' },
-      { name: 'Raspberry Pi', icon: SiRaspberrypi, color: '#C51A4A' },
-      { name: 'Sensors', icon: FiCpu, color: '#2563EB' },
+      { name: 'Circuits', icon: FiCpu, color: '#9CA3AF' },
+      { name: 'Raspberry Pi', icon: SiRaspberrypi, color: '#E0507B' },
+      { name: 'Sensors', icon: FiCpu, color: '#60A5FA' },
     ],
   },
 ];
 
-export default function TechStack() {
-  const { resolvedTheme } = useTheme();
+export default function TechStack({ number = '03' }) {
+  const [active, setActive] = useState(0);
+  const tabRefs = useRef([]);
+  const current = techStack[active];
+
+  const onTabKeyDown = (event, index) => {
+    if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    let nextIndex = index;
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % techStack.length;
+    if (event.key === 'ArrowLeft') nextIndex = (index - 1 + techStack.length) % techStack.length;
+    if (event.key === 'Home') nextIndex = 0;
+    if (event.key === 'End') nextIndex = techStack.length - 1;
+    setActive(nextIndex);
+    tabRefs.current[nextIndex]?.focus();
+  };
 
   return (
-    <section id="techstack" className="py-24 sm:py-32 bg-[#0a0a0a] text-[#eaeaea] border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-16">
+    <section id="techstack" className="relative py-20 sm:py-28 border-b border-line">
+      <div className="wrap">
+        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <h2 className="text-5xl sm:text-6xl font-black text-white leading-[0.9] tracking-tighter uppercase mb-2">
-              Technical Skills
+            <div className="flex items-center gap-4 mb-6">
+              <span className="font-mono text-[11px] text-accent">{number}</span>
+              <span className="h-px w-8 bg-line-strong" />
+              <span className="eyebrow">Toolbox</span>
+            </div>
+            <h2 className="display-xl text-[clamp(2.8rem,7vw,5.8rem)] text-ink">
+              Tech I work{' '}
+              <span className="serif-accent normal-case tracking-[-0.03em] text-soft">with</span>
             </h2>
-            <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest border-l-4 border-white inline-block pl-3">
-              I work with modern technologies
-            </p>
           </div>
-        </div>
+          <p className="text-sm text-muted max-w-xs leading-relaxed">
+            Pick a lane. The stack shifts between web, mobile, and hardware depending on what the
+            problem calls for.
+          </p>
+        </Reveal>
 
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
-        >
-          {techStack.map((stack) => (
+        <Reveal>
+          <div
+            role="tablist"
+            aria-label="Technology categories"
+            className="flex flex-wrap gap-2 border-b border-line pb-4 mb-8"
+          >
+            {techStack.map((stack, index) => {
+              const isActive = index === active;
+              return (
+                <button
+                  key={stack.category}
+                  ref={(el) => {
+                    tabRefs.current[index] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`tech-tab-${index}`}
+                  aria-selected={isActive}
+                  aria-controls={`tech-panel-${index}`}
+                  tabIndex={isActive ? 0 : -1}
+                  onClick={() => setActive(index)}
+                  onKeyDown={(event) => onTabKeyDown(event, index)}
+                  className={`relative px-4 py-3 min-h-[44px] font-mono text-[11px] uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                    isActive ? 'text-bg' : 'text-soft hover:text-ink'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="tech-tab-pill"
+                      className="absolute inset-0 bg-accent"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    />
+                  )}
+                  <span className="relative z-10 flex items-center gap-2">
+                    <span className={isActive ? 'text-accent-ink/70' : 'text-muted'}>
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    {stack.category}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <AnimatePresence mode="wait">
             <motion.div
-              key={stack.category}
-              variants={staggerItem}
-              whileHover={scaleHover}
-              className="relative border border-white/10 bg-white/5 p-8 rounded-none transition-colors duration-300 group hover:border-white/30"
+              key={current.category}
+              role="tabpanel"
+              id={`tech-panel-${active}`}
+              aria-labelledby={`tech-tab-${active}`}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div className="absolute top-4 left-4 w-px h-[40px] bg-white/20" />
-              <h3 className="text-xl font-black text-white uppercase tracking-widest mb-6 border-b border-white/10 pb-3">
-                {stack.category}
-              </h3>
-
-              <div className="grid grid-cols-2 gap-4">
-                {stack.technologies.map((tech, techIndex) => {
-                  const IconComponent = tech.icon;
+              <p className="text-sm text-soft mb-6">{current.blurb}</p>
+              <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px bg-line border border-line">
+                {current.technologies.map((tech) => {
+                  const Icon = tech.icon;
                   return (
-                    <motion.div
-                      key={techIndex}
-                      whileHover={scaleHover}
-                      className="flex flex-col items-center justify-center p-4 border border-white/10 bg-white/5 rounded-none transition-colors hover:border-white/30 hover:bg-white/10"
+                    <li
+                      key={tech.name}
+                      className="group bg-bg p-5 sm:p-6 flex flex-col justify-between gap-8 transition-colors duration-300 hover:bg-surface-2 min-h-[140px]"
                     >
-                      <IconComponent
-                        size={32}
-                        color={resolvedTheme === 'dark' && tech.darkColor ? tech.darkColor : tech.color}
-                        className="mb-3"
+                      <Icon
+                        size={30}
+                        color={tech.color}
+                        className="opacity-80 transition-all duration-300 group-hover:opacity-100 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
                       />
-                      <span className="text-[10px] font-black text-white uppercase tracking-widest leading-tight">
+                      <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-soft group-hover:text-ink transition-colors">
                         {tech.name}
                       </span>
-                    </motion.div>
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
             </motion.div>
-          ))}
-        </motion.div>
+          </AnimatePresence>
+        </Reveal>
       </div>
     </section>
   );

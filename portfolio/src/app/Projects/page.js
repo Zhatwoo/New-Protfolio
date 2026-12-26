@@ -1,366 +1,197 @@
 'use client';
 
 import Link from 'next/link';
-import { ExternalLink, Github } from 'lucide-react';
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { staggerContainer, staggerItem, scaleHover } from '../Components/motion';
+import { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import PageHeader from '../Components/PageHeader';
+import ProjectModal from '../Components/ProjectModal';
+import Reveal from '../Components/Reveal';
+import { projects } from '../data/projects';
 
-const projects = [
-  {
-    id: 1,
-    title: 'Loopwork',
-    description: 'A modern, all-in-one collaboration platform designed to streamline daily office operations. Features include project management, scheduling, time tracking, document management, and 14+ integrated tools for enhanced productivity and team collaboration.',
-    image: '/loopwork.png',
-    tags: ['Next.js', 'React', 'Node.js', 'Tailwind CSS', 'Full-Stack'],
-    liveDemo: 'https://inspire-loopwork.com/',
-    github: 'https://github.com/Zhatwoo/Project-Management.git',
-    caseStudy: '/projects/loopwork-case-study',
-  },
-  {
-    id: 2,
-    title: 'TJournal',
-    description: 'An advanced trading journal platform that helps traders track performance, identify patterns, and transform their trading strategy through data-driven insights. Features include trade analytics, visual documentation, performance tracking, and multi-market support.',
-    image: '/tjournal-hero.png',
-    tags: ['Next.js', 'React', 'Analytics', 'Trading', 'Data Visualization'],
-    liveDemo: 'https://tjournal-chi.vercel.app/',
-    github: '#',
-    caseStudy: '/projects/tjournal-case-study',
-  },
-  {
-    id: 3,
-    title: 'POSystem',
-    description: 'A company login and management system designed for businesses to manage their operations efficiently. Features secure company-based authentication, user management, and streamlined access control for organizational workflows.',
-    image: '/posystem-hero.png',
-    tags: ['Next.js', 'Authentication', 'Company Management', 'Security', 'Full-Stack'],
-    liveDemo: 'https://posystem-seven.vercel.app/',
-    github: '#',
-    caseStudy: '/projects/posystem-case-study',
-  },
-  {
-    id: 4,
-    title: 'Project Management',
-    description: 'A comprehensive project management application built with modern web technologies. Features include task management, team collaboration, project tracking, and real-time updates for efficient workflow management.',
-    image: '/pm.png',
-    tags: ['Next.js', 'React', 'Node.js', 'Project Management', 'Full-Stack'],
-    liveDemo: '#',
-    github: 'https://github.com/Zhatwoo/Project-Management.git',
-    caseStudy: '#',
-  },
-  {
-    id: 5,
-    title: 'Smart Budget',
-    description: 'A mobile app for personal finance management. Your personal finance assistant for smarter financial decisions. Track expenses, plan budgets, and make smarter financial decisions with intelligent insights. Features include smart budget planning, expense tracking, inflation tracker, analytics, and bill reminders.',
-    image: '/smartbudget.png',
-    tags: ['Flutter', 'Node.js', 'Next.js', 'Finance', 'Budgeting', 'Analytics'],
-    liveDemo: 'https://smartbudget-pi.vercel.app/',
-    github: '#',
-    caseStudy: '#',
-  },
-  {
-    id: 6,
-    title: 'Inspire Estate',
-    description: 'A comprehensive real estate platform for discovering premium properties in the Philippines. Features include property search, developer listings, exclusive promotions, featured advertisements, and trusted partnerships with the country\'s most reputable real estate developers.',
-    image: '/InspireEstate.jpg',
-    tags: ['Next.js', 'React', 'Real Estate', 'Property Management', 'Full-Stack'],
-    liveDemo: 'https://www.inspire-estate.com/',
-    fallbackDemo: 'https://inspire-real-estate.vercel.app/',
-    github: '#',
-    caseStudy: '#',
-  },
-  {
-    id: 7,
-    title: 'I-Hub',
-    description: 'I-Hub (Inspire Hub) is a coworking space platform operating in Metro Manila. Provides flexible workspace solutions for professionals, freelancers, startups, and remote teams. Features include room search and booking, capacity management, location-based services, and workspace inquiry system.',
-    image: '/i-HUb.png',
-    tags: ['Next.js', 'React', 'Coworking', 'Workspace Management', 'Full-Stack'],
-    liveDemo: '#',
-    github: '#',
-    caseStudy: '#',
-  },
-  {
-    id: 8,
-    title: 'Hidamari',
-    description: 'A premium Japanese restaurant website for Hidamari in Legaspi Village, Makati. Features bilingual support (EN/JP), menu browsing, lunch and dinner service pages, bento pre-orders, private dining info, photo gallery, and integrated Google Maps access directions.',
-    image: '/hidamari.png',
-    tags: ['Next.js', 'React', 'Restaurant', 'Bilingual', 'UI/UX'],
-    liveDemo: 'https://hidamari-tei.com/',
-    github: '#',
-    caseStudy: '#',
-  },
-  {
-    id: 9,
-    title: 'Inspire Cinema',
-    description: 'A cinema event and ticketing platform for special screenings and fan experiences in the Philippines. Features movie listings, interactive seat maps, ticket booking, event schedules, venue info, and account-based ticket management.',
-    image: '/inspire-cinema.png',
-    tags: ['Next.js', 'React', 'Event Booking', 'Cinema', 'Full-Stack'],
-    liveDemo: 'https://inspire-cinema.com/',
-    github: '#',
-    caseStudy: '#',
-  },
-  {
-    id: 10,
-    title: 'JCLB Buy Back Shop',
-    description: 'A pawnshop management system for JCLB Buy Back Shop. Enables item buy-back workflows, inventory listings, branch locations, customer reviews, and secure login for staff. Built with a NestJS backend for reliable API services and business logic.',
-    image: '/jclb.png',
-    tags: ['Next.js', 'React', 'NestJS', 'Pawnshop', 'Full-Stack'],
-    liveDemo: 'https://jclb.shop/',
-    github: '#',
-    caseStudy: '#',
-  },
-  {
-    id: 11,
-    title: 'Centric',
-    description: 'A Figma-like drag-and-drop website and storefront builder that lets teams design, manage, and publish enterprise storefronts without writing backend code. Features a visual block editor with a layers panel, live canvas preview, and reusable sections (header, hero, feature grid, footer) for rapid page assembly.',
-    image: '/centric.png',
-    tags: ['Next.js', 'React', 'TSX', 'Express', 'Node.js', 'Website Builder', 'Full-Stack'],
-    liveDemo: '#',
-    github: '#',
-    caseStudy: '#',
-  },
-  {
-    id: 12,
-    title: 'QMA',
-    description: 'A full-stack Quality Management Application (QMA) for managing quality workflows, user access, and operational processes. Built with a Next.js frontend and a NestJS backend for scalable API services, secure authentication, and maintainable business logic.',
-    image: '/qma.png',
-    tags: ['Next.js', 'React', 'NestJS', 'Full-Stack', 'Quality Management'],
-    liveDemo: 'https://qma-frontend-neon.vercel.app/',
-    github: '#',
-    caseStudy: '#',
-  },
-  {
-    id: 13,
-    title: 'QuickPawn',
-    description: 'A full-stack SaaS pawnshop management system. QuickPawn is an all-in-one platform for managing customers, pawn transactions, inventory, loans, payments, and daily operations in one organized system.',
-    image: '/quickpawn.jpg',
-    tags: ['Next.js', 'React', 'SaaS', 'Pawnshop', 'Full-Stack'],
-    liveDemo: 'https://pms-saas-frontend.vercel.app/',
-    github: '#',
-    caseStudy: '#',
-  },
-];
+const types = ['All', 'Web App', 'Website', 'Mobile App'];
 
-function FallbackLink({ primaryUrl, fallbackUrl, className, children }) {
-  const [isLoading, setIsLoading] = useState(false);
+export default function Projects() {
+  const [filter, setFilter] = useState('All');
+  const [selected, setSelected] = useState(null);
 
-  const handleClick = async (e) => {
-    e.preventDefault();
-    setIsLoading(true);
+  const filtered = useMemo(
+    () => (filter === 'All' ? projects : projects.filter((project) => project.type === filter)),
+    [filter]
+  );
 
-    return new Promise((resolve) => {
-      const iframe = document.createElement('iframe');
-      iframe.style.display = 'none';
-      iframe.style.width = '0';
-      iframe.style.height = '0';
-      iframe.style.position = 'absolute';
-      iframe.style.left = '-9999px';
+  const countFor = (type) =>
+    type === 'All' ? projects.length : projects.filter((project) => project.type === type).length;
 
-      let resolved = false;
-      const timeout = 3000;
+  // Deep link: /Projects?project=3 opens that project's brief
+  useEffect(() => {
+    const requested = Number(new URLSearchParams(window.location.search).get('project'));
+    if (!requested) return undefined;
+    const match = projects.find((project) => project.id === requested);
+    if (!match) return undefined;
+    const timer = setTimeout(() => {
+      setSelected(match);
+      setFilter('All');
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
 
-      const cleanup = () => {
-        if (!resolved) {
-          resolved = true;
-          if (document.body.contains(iframe)) {
-            document.body.removeChild(iframe);
-          }
-          setIsLoading(false);
-        }
-      };
+  const closeModal = () => {
+    setSelected(null);
+    if (window.location.search.includes('project=')) {
+      window.history.replaceState(null, '', '/Projects');
+    }
+  };
 
-      iframe.onload = () => {
-        if (!resolved) {
-          cleanup();
-          window.open(primaryUrl, '_blank', 'noopener,noreferrer');
-          resolve();
-        }
-      };
-
-      iframe.onerror = () => {
-        if (!resolved) {
-          cleanup();
-          window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
-          resolve();
-        }
-      };
-
-      setTimeout(() => {
-        if (!resolved) {
-          cleanup();
-          window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
-          resolve();
-        }
-      }, timeout);
-
-      iframe.src = primaryUrl;
-      document.body.appendChild(iframe);
-    });
+  const handleSpotlight = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+    event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`);
   };
 
   return (
-    <button
-      onClick={handleClick}
-      disabled={isLoading}
-      className={className}
-    >
-      {children}
-    </button>
-  );
-}
+    <main className="min-h-screen bg-bg text-ink">
+      <PageHeader
+        index="01"
+        label="Archive"
+        title="Work"
+        serif="archive"
+        description="Thirteen shipped projects across full-stack platforms, client websites, and mobile — each one a real problem, designed and built end to end."
+        meta={[
+          { label: 'Projects', value: '13' },
+          { label: 'Disciplines', value: 'Web · Mobile · Sites' },
+          { label: 'Core stack', value: 'Next.js · React · Flutter' },
+        ]}
+      />
 
-export default function Projects() {
-  return (
-    <main className="bg-[#0a0a0a] text-[#eaeaea] min-h-screen">
-      <section className="min-h-[60vh] bg-[#0a0a0a] flex items-center justify-center relative overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-0 right-0 w-[500px] h-[500px] border-4 border-white/10 rounded-full" />
-        </div>
+      <section className="py-14 sm:py-20">
+        <div className="wrap">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-10">
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects by type">
+              {types.map((type) => {
+                const isActive = filter === type;
+                return (
+                  <button
+                    key={type}
+                    type="button"
+                    onClick={() => setFilter(type)}
+                    aria-pressed={isActive}
+                    className={`inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] border font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-200 cursor-pointer ${
+                      isActive
+                        ? 'border-accent bg-accent text-accent-ink'
+                        : 'border-line text-soft hover:border-line-strong hover:text-ink'
+                    }`}
+                  >
+                    {type}
+                    <span className={isActive ? 'text-accent-ink/70' : 'text-muted'}>
+                      {String(countFor(type)).padStart(2, '0')}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            <p className="eyebrow !tracking-[0.14em] whitespace-nowrap">
+              Showing {String(filtered.length).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+            </p>
+          </div>
 
-        <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 py-20 sm:py-32 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-block px-5 py-2 border-2 border-white bg-white text-black font-black text-xs uppercase tracking-widest mb-8"
-          >
-            My Work
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="text-5xl sm:text-7xl lg:text-8xl font-black text-white leading-[0.9] tracking-tighter uppercase mb-8"
-          >
-            Projects & Portfolio
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-lg sm:text-xl text-[#a0a0a0] leading-relaxed max-w-2xl mx-auto mb-10"
-          >
-            Explore my collection of projects showcasing my expertise in full-stack development,
-            modern web technologies, and innovative solutions. Each project demonstrates different
-            aspects of my skills and problem-solving approach.
-          </motion.p>
-        </div>
-      </section>
-
-      <section className="py-24 sm:py-32 border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            animate="visible"
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12"
-          >
-            {projects.map((project) => (
-              <motion.div
-                key={project.id}
-                variants={staggerItem}
-                whileHover={scaleHover}
-                className="group relative border border-white/10 bg-white/5 rounded-none overflow-hidden transition-colors duration-300 hover:border-white/30"
-              >
-                <div className="relative h-64 overflow-hidden bg-white/5">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <AnimatePresence mode="popLayout">
+              {filtered.map((project) => (
+                <motion.article
+                  layout
+                  key={project.id}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  onMouseMove={handleSpotlight}
+                  className="spotlight group relative flex flex-col border border-line bg-surface/60 transition-colors duration-300 hover:border-line-strong hover:bg-surface"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setSelected(project)}
+                    className="absolute inset-0 z-10 cursor-pointer"
+                    aria-label={`Open details for ${project.title}`}
                   />
-                  <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-300" />
-                </div>
 
-                <div className="p-8">
-                  <h3 className="text-2xl font-black text-white uppercase tracking-tighter mb-6 group-hover:text-[#b0b0b0] transition-colors">
-                    {project.title}
-                  </h3>
-
-                  <p className="text-[#a0a0a0] text-sm leading-relaxed mb-8 line-clamp-3">
-                    {project.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-4 mb-10">
-                    {project.tags.map((tag, index) => (
-                      <span
-                        key={index}
-                        className="px-3 py-1.5 border border-white/10 text-[#a0a0a0] text-[10px] font-bold uppercase tracking-widest bg-white/5 hover:border-white/30 hover:text-white transition-colors"
-                      >
-                        {tag}
+                  <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-bg pointer-events-none">
+                    <img
+                      src={project.image}
+                      alt={`${project.title} preview`}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-bg/60 via-transparent to-transparent opacity-70" />
+                    <span className="absolute top-4 left-4 font-mono text-[10px] uppercase tracking-[0.16em] text-ink/80">
+                      {String(project.id).padStart(2, '0')}
+                    </span>
+                    <span className="absolute top-3.5 right-3.5 border border-ink/20 bg-bg/70 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink backdrop-blur-sm">
+                      {project.type}
+                    </span>
+                    <span className="absolute inset-0 hidden sm:flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                      <span className="inline-flex items-center gap-2 bg-accent text-accent-ink px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] translate-y-2 transition-transform duration-300 group-hover:translate-y-0">
+                        Open brief
+                        <ArrowUpRight className="w-4 h-4" />
                       </span>
-                    ))}
+                    </span>
                   </div>
 
-                  <div className="flex flex-wrap gap-3">
-                    {project.liveDemo !== '#' && (
-                      project.fallbackDemo ? (
-                        <FallbackLink
-                          primaryUrl={project.liveDemo}
-                          fallbackUrl={project.fallbackDemo}
-                          className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-black text-sm uppercase tracking-widest border-2 border-black hover:bg-[#b0b0b0] transition-colors duration-300 group/btn disabled:opacity-50"
-                        >
-                          <ExternalLink className="w-4 h-4 group-hover/btn:translate-x-0.5 transition-transform" />
-                          Live Demo
-                        </FallbackLink>
-                      ) : (
-                        <Link
-                          href={project.liveDemo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-black text-sm uppercase tracking-widest border-2 border-black hover:bg-[#b0b0b0] transition-colors duration-300 group/btn"
-                        >
-                          <ExternalLink className="w-4 h-4 group-hover/btn:translate-x-0.5 transition-transform" />
-                          Live Demo
-                        </Link>
-                      )
-                    )}
-
-                    {project.github !== '#' && (
-                      <Link
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-white text-white font-black text-sm uppercase tracking-widest hover:bg-white/10 transition-colors duration-300 group/btn"
+                  <div className="flex flex-1 flex-col p-5 sm:p-6 pointer-events-none">
+                    <div className="flex items-start justify-between gap-4 mb-2.5">
+                      <h2 className="display-xl text-[1.65rem] sm:text-3xl text-ink transition-colors duration-300 group-hover:text-accent">
+                        {project.title}
+                      </h2>
+                      <span
+                        className="mt-1 inline-flex items-center justify-center w-8 h-8 shrink-0 border border-line text-muted transition-all duration-300 group-hover:border-accent group-hover:text-accent"
+                        aria-hidden="true"
                       >
-                        <Github className="w-4 h-4" />
-                        GitHub
-                      </Link>
-                    )}
+                        <ArrowUpRight className="w-4 h-4" />
+                      </span>
+                    </div>
+
+                    <p className="text-sm leading-relaxed text-soft mb-5">{project.short}</p>
+
+                    <div className="mt-auto flex flex-wrap gap-1.5">
+                      {project.tags.slice(0, 3).map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-2 py-1 border border-line font-mono text-[10px] uppercase tracking-[0.12em] text-muted"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                      {project.tags.length > 3 && (
+                        <span className="px-2 py-1 font-mono text-[10px] text-muted">
+                          +{project.tags.length - 3}
+                        </span>
+                      )}
+                    </div>
                   </div>
-                </div>
-              </motion.div>
-            ))}
+                </motion.article>
+              ))}
+            </AnimatePresence>
           </motion.div>
         </div>
       </section>
 
-      <section className="py-24 sm:py-32 bg-black text-white border-t border-white/10">
-        <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-5xl sm:text-6xl font-black text-white leading-[0.9] tracking-tighter uppercase mb-6"
-          >
-            Have a Project in Mind?
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-lg text-[#a0a0a0] leading-relaxed max-w-2xl mx-auto mb-10"
-          >
-            I&apos;m always interested in working on exciting new projects.
-            Let&apos;s discuss how we can bring your ideas to life!
-          </motion.p>
-          <Link
-            href="/Contacts"
-            className="inline-flex items-center gap-2 px-10 py-5 bg-white text-black font-black text-sm uppercase tracking-widest border-2 border-black hover:bg-[#b0b0b0] transition-colors duration-300"
-          >
-            Get In Touch <ExternalLink className="w-5 h-5" />
+      <section className="border-t border-line py-16 sm:py-20">
+        <Reveal className="wrap flex flex-col md:flex-row md:items-end justify-between gap-8">
+          <div>
+            <p className="eyebrow mb-4">Next step</p>
+            <h2 className="display-xl text-[clamp(2.4rem,6vw,4.8rem)] text-ink max-w-2xl">
+              Have something similar{' '}
+              <span className="serif-accent normal-case tracking-[-0.03em] text-soft">in mind?</span>
+            </h2>
+          </div>
+          <Link href="/Contacts" className="btn btn-primary group shrink-0">
+            Start a project
+            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
-        </div>
+        </Reveal>
       </section>
+
+      <ProjectModal project={selected} onClose={closeModal} />
     </main>
   );
 }

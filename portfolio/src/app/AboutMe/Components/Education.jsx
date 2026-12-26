@@ -1,63 +1,68 @@
 'use client';
 
+import Reveal from '../../Components/Reveal';
+
+const education = [
+  {
+    degree: 'Bachelor of Science in Computer Engineering',
+    institution: "Dr. Yanga's Colleges Inc.",
+    period: '2024 – 2025',
+    description:
+      'Focused on circuits, electronics, software engineering, and hardware systems — bridging embedded technology with modern software development.',
+  },
+  {
+    degree: 'Senior High School Graduate',
+    institution: 'Sta. Maria National High School',
+    period: '2019 – 2020',
+    description: 'General Academic Strand (GAS).',
+  },
+  {
+    degree: 'Junior High School Graduate',
+    institution: 'Lolomboy National High School',
+    period: '2017 – 2018',
+    description: '',
+  },
+  {
+    degree: 'Elementary Graduate',
+    institution: 'Biñang 1st Elementary School',
+    period: '2013 – 2014',
+    description: '',
+  },
+];
+
 export default function Education() {
-  const education = [
-    {
-      degree: 'Bachelor of Science in Computer Engineering',
-      institution: "Dr. Yanga's Colleges Inc.",
-      period: '2024 – 2025',
-      description:
-        'Focused on circuits, electronics, software engineering, and hardware systems — bridging embedded technology with modern software development.',
-    },
-    {
-      degree: 'Senior High School Graduate',
-      institution: 'Sta. Maria National High School',
-      period: '2019 – 2020',
-      description: 'General Academic Strand (GAS).',
-    },
-    {
-      degree: 'Junior High School Graduate',
-      institution: 'Lolomboy National High School',
-      period: '2017 – 2018',
-    },
-    {
-      degree: 'Elementary Graduate',
-      institution: 'Biñang 1st Elementary School',
-      period: '2013 – 2014',
-    },
-  ];
-
   return (
-    <section className="py-24 sm:py-32 bg-[#0a0a0a] text-[#eaeaea] border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="mb-16">
-          <h2 className="text-5xl sm:text-6xl font-black text-white leading-[0.9] tracking-tighter uppercase mb-4">
-            Education
-          </h2>
-          <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest border-l-4 border-white inline-block pl-3">
-            Academic background
-          </p>
-        </div>
+    <section className="py-20 sm:py-28 border-b border-line">
+      <div className="wrap">
+        <Reveal className="mb-12 sm:mb-16">
+          <div className="flex items-center gap-4 mb-6">
+            <span className="font-mono text-[11px] text-accent">05</span>
+            <span className="h-px w-8 bg-line-strong" />
+            <span className="eyebrow">Academic background</span>
+          </div>
+          <h2 className="display-xl text-[clamp(2.8rem,6vw,5rem)] text-ink">Education</h2>
+        </Reveal>
 
-        <div className="space-y-8">
+        <div className="border-t border-line">
           {education.map((edu, index) => (
-            <div
-              key={index}
-              className="border border-white/10 bg-white/5 p-8 rounded-none hover:border-white/30 transition-colors group"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-4">
-                <div>
-                  <h3 className="text-2xl font-black text-white uppercase tracking-tighter">{edu.degree}</h3>
-                  <p className="text-[#b0b0b0] text-sm font-bold uppercase tracking-widest mt-1">{edu.institution}</p>
-                </div>
-                <span className="text-[10px] font-black text-white uppercase tracking-widest border border-white/20 px-3 py-1">
+            <Reveal key={edu.degree} delay={Math.min(index * 0.05, 0.2)}>
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 py-7 border-b border-line">
+                <p className="md:col-span-3 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
                   {edu.period}
-                </span>
+                </p>
+                <div className="md:col-span-9">
+                  <h3 className="display-xl text-xl sm:text-2xl text-ink">{edu.degree}</h3>
+                  <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-soft">
+                    {edu.institution}
+                  </p>
+                  {edu.description && (
+                    <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+                      {edu.description}
+                    </p>
+                  )}
+                </div>
               </div>
-              {edu.description && (
-                <p className="text-[#a0a0a0] leading-relaxed">{edu.description}</p>
-              )}
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>
