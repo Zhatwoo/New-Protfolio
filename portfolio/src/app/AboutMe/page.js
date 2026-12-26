@@ -1,353 +1,214 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import {
-  SiReact,
-  SiNextdotjs,
-  SiTailwindcss,
-  SiJavascript,
-  SiTypescript,
-  SiNodedotjs,
-  SiMongodb,
-  SiPostgresql,
-  SiAmazon,
-  SiDocker,
-  SiGit,
-  SiFigma,
-} from 'react-icons/si';
+import Image from 'next/image';
+import { motion } from 'framer-motion';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import TechStack from '../Homepage/Components/Techstack';
 import MyJourney from './Components/MyJourney';
 import Education from './Components/Education';
 import Experience from './Components/Experience';
-import { motion } from 'framer-motion';
-import { staggerContainer, staggerItem, scaleHover } from '../Components/motion';
+import ServicesAccordion from './Components/ServicesAccordion';
+import Reveal from '../Components/Reveal';
+
+const easeOut = [0.16, 1, 0.3, 1];
+
+const softSkills = [
+  'Problem-solving',
+  'Team Collaboration',
+  'Communication',
+  'Project Management',
+  'Attention to Detail',
+  'Adaptability',
+  'Technical Support',
+  'Customer Service',
+];
+
+const facts = [
+  { label: 'Based in', value: 'Bulacan, Philippines' },
+  { label: 'Degree', value: 'BSc Computer Engineering' },
+  { label: 'Focus', value: 'Full-stack · Mobile · IoT' },
+];
 
 export default function AboutMe() {
-  const skills = {
-    frontend: [
-      { name: 'React', icon: SiReact, color: '#61DAFB' },
-      { name: 'Next.js', icon: SiNextdotjs, color: '#000000' },
-      { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#06B6D4' },
-      { name: 'JavaScript', icon: SiJavascript, color: '#F7DF1E' },
-    ],
-    backend: [
-      { name: 'Node.js', icon: SiNodedotjs, color: '#339933' },
-      { name: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
-      { name: 'MongoDB', icon: SiMongodb, color: '#13AA52' },
-      { name: 'PostgreSQL', icon: SiPostgresql, color: '#336791' },
-    ],
-    devops: [
-      { name: 'Docker', icon: SiDocker, color: '#2496ED' },
-      { name: 'AWS', icon: SiAmazon, color: '#FF9900' },
-    ],
-    tools: [
-      { name: 'Git', icon: SiGit, color: '#F1502F' },
-      { name: 'Figma', icon: SiFigma, color: '#F24E1E' },
-    ],
-  };
-
-  const softSkills = [
-    'Problem-solving',
-    'Team Collaboration',
-    'Communication',
-    'Project Management',
-    'Attention to Detail',
-    'Adaptability',
-    'Technical Support',
-    'Customer Service',
-  ];
-
   return (
-    <main className="bg-[#0a0a0a] text-[#eaeaea] min-h-screen">
-      <section className="min-h-[70vh] bg-[#0a0a0a] flex items-center justify-center relative overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-0 right-0 w-[500px] h-[500px] border-4 border-white/10 rounded-full" />
-        </div>
+    <main className="min-h-screen bg-bg text-ink">
+      <section className="relative overflow-hidden border-b border-line">
+        <div className="absolute inset-0 bg-grid pointer-events-none [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)]" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
-            <div className="md:col-span-7">
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                className="inline-block px-5 py-2 border-2 border-white bg-white text-black font-black text-xs uppercase tracking-widest mb-8"
-              >
-                About Me
-              </motion.div>
+        <div className="wrap relative z-10 py-14 sm:py-20 lg:py-24">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: easeOut }}
+            className="flex items-center gap-4 mb-10"
+          >
+            <span className="font-mono text-[11px] text-accent">02</span>
+            <span className="h-px w-8 bg-line-strong" />
+            <span className="eyebrow">About</span>
+          </motion.div>
 
-              <motion.h1
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7 }}
-                className="text-6xl sm:text-8xl font-black text-white leading-[0.85] tracking-tighter uppercase mb-8"
-              >
-                Computer Engineer{' '}
-                <span className="text-[#b0b0b0] block">and</span>{' '}
-                <span className="text-[#b0b0b0] block">Software Developer</span>
-              </motion.h1>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            <div className="lg:col-span-7">
+              <h1 className="text-ink mb-8">
+                <motion.span
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, ease: easeOut }}
+                  className="display-xl block text-[clamp(4rem,11vw,9.5rem)]"
+                >
+                  Neo
+                </motion.span>
+                <motion.span
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.12, ease: easeOut }}
+                  className="serif-accent block text-[clamp(3rem,8vw,7rem)] leading-[0.95] text-soft"
+                >
+                  Dela Torre
+                </motion.span>
+              </h1>
 
               <motion.p
-                initial={{ opacity: 0, y: 40 }}
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8 }}
-                className="text-lg sm:text-xl text-[#a0a0a0] leading-relaxed max-w-2xl mb-10 border-l-4 border-white pl-4"
+                transition={{ duration: 0.7, delay: 0.25, ease: easeOut }}
+                className="max-w-2xl text-base sm:text-lg leading-relaxed text-soft mb-10"
               >
-                Results-driven Computer Engineering graduate specializing in software and front-end development.
-                Proficient in JavaScript, React, Next.js, and Tailwind CSS, with backend experience in Node.js,
-                Firebase, Supabase, and PostgreSQL. Experienced in cross-platform mobile development using Flutter
-                and hardware prototyping with Arduino and Raspberry Pi — focused on clean UI/UX, maintainable code,
-                and efficient full-stack solutions.
+                Results-driven Computer Engineering graduate specializing in software and front-end
+                development. Proficient in JavaScript, React, Next.js, and Tailwind CSS, with backend
+                experience in Node.js, Firebase, Supabase, and PostgreSQL — plus cross-platform mobile
+                development in Flutter and hardware prototyping with Arduino and Raspberry Pi.
               </motion.p>
 
-              <Link
-                href="/Contacts"
-                className="inline-flex items-center gap-2 px-10 py-5 bg-white text-black font-black text-sm uppercase tracking-widest border-2 border-black hover:bg-[#b0b0b0] transition-colors duration-300"
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.38, ease: easeOut }}
+                className="flex flex-col sm:flex-row flex-wrap gap-3"
               >
-                Let&apos;s Connect <ArrowRight className="w-5 h-5" />
-              </Link>
+                <Link href="/Contacts" className="btn btn-primary group">
+                  Let&apos;s connect
+                  <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+                <Link href="/Resume" className="btn btn-outline">
+                  View résumé
+                </Link>
+              </motion.div>
             </div>
 
-            <div className="md:col-span-5 flex justify-center hidden md:block">
-              <div className="relative w-[320px] h-[480px] sm:w-[400px] sm:h-[600px]">
-                <div className="absolute -top-6 -right-6 w-24 h-24 border-4 border-[#b0b0b0] rounded-full" />
-                <img
-                  src="Gemini_Generated_Image_8mumwp8mumwp8mum.png"
-                  alt="Profile"
-                  className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 border-2 border-white/10 translate-y-[20%]"
-                  style={{ objectPosition: '50% 60%' }}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.2, ease: easeOut }}
+              className="lg:col-span-5 relative lg:justify-self-end w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[360px] mx-auto lg:mx-0"
+            >
+              <span className="absolute -top-2 -left-2 w-5 h-5 border-t border-l border-accent" aria-hidden="true" />
+              <span className="absolute -bottom-2 -right-2 w-5 h-5 border-b border-r border-accent" aria-hidden="true" />
+              <div className="relative aspect-[4/5] overflow-hidden border border-line-strong bg-surface group">
+                <Image
+                  src="/Gemini_Generated_Image_8mumwp8mumwp8mum.png"
+                  alt="Portrait of Neo Dela Torre"
+                  fill
+                  sizes="(max-width: 1024px) 340px, 360px"
+                  className="object-cover object-[50%_35%] grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-[1.03]"
+                  priority
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-bg/70 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute left-4 bottom-4 right-4">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/80">
+                    Computer Engineer &apos;25
+                  </p>
+                  <p className="text-sm font-medium text-ink mt-0.5">Neo Dela Torre</p>
+                </div>
               </div>
-            </div>
+            </motion.div>
           </div>
+
+          <motion.dl
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.7, delay: 0.5 }}
+            className="mt-12 pt-7 border-t border-line grid grid-cols-1 sm:grid-cols-3 gap-6"
+          >
+            {facts.map((fact) => (
+              <div key={fact.label}>
+                <dt className="eyebrow !text-[10px] mb-1.5">{fact.label}</dt>
+                <dd className="text-sm text-ink">{fact.value}</dd>
+              </div>
+            ))}
+          </motion.dl>
         </div>
       </section>
 
       <MyJourney />
 
-      <div className="relative mt-24 sm:mt-32">
-        <TechStack />
-      </div>
+      <TechStack number="02" />
 
-      <section className="py-24 sm:py-32 border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-          <div className="mb-16">
-            <h3 className="text-4xl sm:text-5xl font-black text-white leading-[0.9] tracking-tighter uppercase mb-4">
-              Services to Offer
-            </h3>
-            <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest border-l-4 border-white inline-block pl-3">
-              What I do
+      <section className="py-20 sm:py-28 border-b border-line">
+        <div className="wrap">
+          <Reveal className="mb-12 sm:mb-16">
+            <div className="flex items-center gap-4 mb-6">
+              <span className="font-mono text-[11px] text-accent">03</span>
+              <span className="h-px w-8 bg-line-strong" />
+              <span className="eyebrow">What I do</span>
+            </div>
+            <h2 className="display-xl text-[clamp(2.8rem,6vw,5rem)] text-ink">
+              Services
+            </h2>
+            <p className="mt-5 max-w-xl text-sm sm:text-base leading-relaxed text-soft">
+              Five ways I usually help teams and founders — open a row to see what&apos;s included.
             </p>
-          </div>
+          </Reveal>
 
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            animate="visible"
-            className="flex flex-col gap-16 w-full max-w-7xl mx-auto"
-          >
-            <motion.div variants={staggerItem} whileHover={scaleHover} className="relative overflow-hidden border border-white/10 bg-white/5 p-8 rounded-none hover:border-white/30 transition-colors">
-              <div className="relative z-10 text-center">
-                <span className="text-[12px] font-mono text-white/40 uppercase tracking-widest mb-4 block border-b border-white/10 pb-2 inline-block w-full">
-                  01 /
-                </span>
-                <h4 className="text-2xl font-black text-white uppercase tracking-tighter mb-4">
-                  Frontend Web Development
-                </h4>
-                <ul className="space-y-3 text-[#a0a0a0] text-sm leading-relaxed mb-6">
-                  <li>• Business websites</li>
-                  <li>• Portfolio websites</li>
-                  <li>• Landing pages</li>
-                  <li>• Responsive web applications</li>
-                  <li>• Dashboard UI</li>
-                  <li>• Website redesign and optimization</li>
-                </ul>
-                <div className="flex flex-wrap justify-center gap-2">
-                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">React</span>
-                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Next.js</span>
-                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">JavaScript</span>
-                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Tailwind CSS</span>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div variants={staggerItem} whileHover={scaleHover} className="relative overflow-hidden border border-white/10 bg-white/5 p-8 rounded-none hover:border-white/30 transition-colors">
-              <div className="relative z-10 text-center">
-                <span className="text-[12px] font-mono text-white/40 uppercase tracking-widest mb-4 block border-b border-white/10 pb-2 inline-block w-full">
-                  02 /
-                </span>
-                <h4 className="text-2xl font-black text-white uppercase tracking-tighter mb-4">
-                  Full-Stack Web Development
-                </h4>
-                <ul className="space-y-3 text-[#a0a0a0] text-sm leading-relaxed mb-6">
-                  <li>• CRUD applications</li>
-                  <li>• Admin management systems</li>
-                  <li>• Authentication and user accounts</li>
-                  <li>• Database integration</li>
-                  <li>• Inventory management systems</li>
-                  <li>• Basic SaaS applications</li>
-                </ul>
-                <div className="flex flex-wrap justify-center gap-2">
-                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Next.js</span>
-                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Node.js</span>
-                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Express.js</span>
-                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Supabase</span>
-                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Firebase</span>
-                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">PostgreSQL</span>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div variants={staggerItem} whileHover={scaleHover} className="relative overflow-hidden border border-white/10 bg-white/5 p-8 rounded-none hover:border-white/30 transition-colors">
-              <div className="relative z-10 text-center">
-                <span className="text-[12px] font-mono text-white/40 uppercase tracking-widest mb-4 block border-b border-white/10 pb-2 inline-block w-full">
-                  03 /
-                </span>
-                <h4 className="text-2xl font-black text-white uppercase tracking-tighter mb-4">
-                  Mobile App Development
-                </h4>
-                <ul className="space-y-3 text-[#a0a0a0] text-sm leading-relaxed mb-6">
-                  <li>• Business mobile applications</li>
-                  <li>• Inventory tracking apps</li>
-                  <li>• Data collection applications</li>
-                  <li>• Login and registration systems</li>
-                  <li>• Database-connected mobile apps</li>
-                </ul>
-                <div className="flex flex-wrap justify-center gap-2">
-                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Flutter</span>
-                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Dart</span>
-                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Firebase</span>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div variants={staggerItem} whileHover={scaleHover} className="relative overflow-hidden mt-8 border border-white/10 bg-white/5 p-8 rounded-none hover:border-white/30 transition-colors">
-              <div className="relative z-10 text-center">
-                <span className="text-[12px] font-mono text-white/40 uppercase tracking-widest mb-4 block border-b border-white/10 pb-2 inline-block w-full">
-                  04 /
-                </span>
-                <h4 className="text-2xl font-black text-white uppercase tracking-tighter mb-4">
-                  IoT and Embedded Systems Development
-                </h4>
-                <ul className="space-y-3 text-[#a0a0a0] text-sm leading-relaxed mb-6">
-                  <li>• Sensor monitoring systems</li>
-                  <li>• ESP32-based projects</li>
-                  <li>• Arduino automation</li>
-                  <li>• Raspberry Pi integration</li>
-                  <li>• Hardware-to-web dashboard integration</li>
-                </ul>
-                <div className="flex flex-wrap justify-center gap-2">
-                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Arduino</span>
-                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">ESP32</span>
-                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Raspberry Pi</span>
-                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Circuits</span>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div variants={staggerItem} whileHover={scaleHover} className="relative overflow-hidden mt-8 border border-white/10 bg-white/5 p-8 rounded-none hover:border-white/30 transition-colors">
-              <div className="relative z-10 text-center">
-                <span className="text-[12px] font-mono text-white/40 uppercase tracking-widest mb-4 block border-b border-white/10 pb-2 inline-block w-full">
-                  05 /
-                </span>
-                <h4 className="text-2xl font-black text-white uppercase tracking-tighter mb-4">
-                  UI Implementation and Website Maintenance
-                </h4>
-                <ul className="space-y-3 text-[#a0a0a0] text-sm leading-relaxed mb-6">
-                  <li>• Figma to React/Next.js conversion</li>
-                  <li>• Existing website improvements</li>
-                  <li>• Component development</li>
-                  <li>• Bug fixing</li>
-                  <li>• Deployment and hosting</li>
-                </ul>
-                <div className="flex flex-wrap justify-center gap-2">
-                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Figma</span>
-                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">React</span>
-                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Next.js</span>
-                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Tailwind CSS</span>
-                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Git</span>
-                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-white/5 text-[#a0a0a0]">Vercel</span>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
+          <Reveal delay={0.05}>
+            <ServicesAccordion />
+          </Reveal>
         </div>
       </section>
 
-      <section className="py-24 sm:py-32 border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-          <div className="mb-16">
-            <h3 className="text-4xl sm:text-5xl font-black text-white leading-[0.9] tracking-tighter uppercase mb-4">
-              Soft Skills
-            </h3>
-            <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest border-l-4 border-white inline-block pl-3">
-              Beyond code
-            </p>
-          </div>
-
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            animate="visible"
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-          >
-            {softSkills.map((skill, index) => (
-              <motion.div
-                key={index}
-                variants={staggerItem}
-                whileHover={scaleHover}
-                className="p-8 border border-white/10 bg-white/5 rounded-none hover:border-white/30 transition-colors"
-              >
-                <div className="flex items-center gap-4 mb-2">
-                  <div className="w-10 h-10 bg-white text-black font-black text-xl flex items-center justify-center">
-                    {index + 1}
-                  </div>
-                  <h4 className="text-xl font-black text-white uppercase tracking-tighter">{skill}</h4>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
+      <section className="py-20 sm:py-28 border-b border-line bg-surface/30">
+        <div className="wrap">
+          <Reveal className="mb-10">
+            <p className="eyebrow mb-4">Beyond code</p>
+            <h2 className="display-xl text-[clamp(2.2rem,5vw,4rem)] text-ink">
+              Soft{' '}
+              <span className="serif-accent normal-case tracking-[-0.03em] text-soft">skills</span>
+            </h2>
+          </Reveal>
+          <Reveal delay={0.05}>
+            <ul className="flex flex-wrap gap-2.5">
+              {softSkills.map((skill, index) => (
+                <li
+                  key={skill}
+                  className="inline-flex items-center gap-2.5 border border-line px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-soft transition-colors duration-300 hover:border-accent hover:text-ink"
+                >
+                  <span className="text-accent">{String(index + 1).padStart(2, '0')}</span>
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
       </section>
 
       <Experience />
       <Education />
 
-      <section className="py-24 sm:py-32 bg-black text-white border-t border-white/10">
-        <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-block px-5 py-2 border-2 border-white bg-white text-black font-black text-xs uppercase tracking-widest mb-8"
-          >
-            Get In Touch
-          </motion.div>
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="text-5xl sm:text-6xl font-black text-white leading-[0.9] tracking-tighter uppercase mb-8"
-          >
-            Ready to Work Together?
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-lg text-[#a0a0a0] leading-relaxed max-w-2xl mx-auto mb-10"
-          >
-            I&apos;m always interested in hearing about new projects and opportunities.
-            Feel free to get in touch with me!
-          </motion.p>
-          <Link
-            href="/Contacts"
-            className="inline-flex items-center gap-2 px-10 py-5 bg-white text-black font-black text-sm uppercase tracking-widest border-2 border-black hover:bg-[#b0b0b0] transition-colors duration-300"
-          >
-            Get In Touch <ArrowRight className="w-5 h-5" />
+      <section className="py-20 sm:py-28">
+        <Reveal className="wrap flex flex-col md:flex-row md:items-end justify-between gap-8">
+          <div>
+            <p className="eyebrow mb-4">Ready when you are</p>
+            <h2 className="display-xl text-[clamp(2.4rem,6vw,4.8rem)] text-ink max-w-2xl">
+              Ready to work{' '}
+              <span className="serif-accent normal-case tracking-[-0.03em] text-soft">together?</span>
+            </h2>
+          </div>
+          <Link href="/Contacts" className="btn btn-primary group shrink-0">
+            Get in touch
+            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
-        </div>
+        </Reveal>
       </section>
     </main>
   );
