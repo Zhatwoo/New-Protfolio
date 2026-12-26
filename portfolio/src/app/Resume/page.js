@@ -1,7 +1,8 @@
 'use client';
 
-import { Download, FileText, ExternalLink } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { Download, ExternalLink, FileText } from 'lucide-react';
+import PageHeader from '../Components/PageHeader';
+import Reveal from '../Components/Reveal';
 
 const RESUME_PDF = '/Neo_Dela_Torre_Resume.pdf';
 const RESUME_DOWNLOAD_NAME = 'Neo Dela Torre - Software Developer Resume.pdf';
@@ -17,135 +18,91 @@ export default function Resume() {
   };
 
   return (
-    <main className="bg-[#0a0a0a] text-[#eaeaea] min-h-screen">
-      <section className="bg-[#0a0a0a] border-b border-white/10 mb-16 sm:mb-20">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 py-24 sm:py-32">
-          <div className="flex flex-col items-center gap-12">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-center gap-8 sm:gap-12 text-center">
-              <motion.div
-                initial={{ opacity: 0, x: -40 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6 }}
-                className="inline-block px-5 py-2 border-2 border-white bg-white text-black font-black text-xs uppercase tracking-widest mb-8"
-              >
-                Professional Resume
-              </motion.div>
+    <main className="min-h-screen bg-bg text-ink">
+      <PageHeader
+        index="04"
+        label="Résumé"
+        title="Curriculum"
+        serif="vitae"
+        description="The one-page version: experience, education, and the stack I work with day to day. View it below or grab a PDF copy."
+        meta={[
+          { label: 'Role', value: 'Software Developer' },
+          { label: 'Location', value: 'Bulacan, PH · Remote' },
+          { label: 'Format', value: 'PDF' },
+        ]}
+      />
 
-              <motion.h1
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7 }}
-                className="text-5xl sm:text-6xl font-black text-white leading-[0.85] tracking-tighter uppercase mb-8"
-              >
-                Curriculum Vitae
-              </motion.h1>
-
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <button
-                  onClick={handleDownload}
-                  className="inline-flex items-center justify-center gap-2 px-10 py-5 bg-white text-black font-black text-sm uppercase tracking-widest border-2 border-black hover:bg-[#b0b0b0] transition-colors duration-300"
-                >
-                  <Download className="w-5 h-5" />
-                  Download PDF
-                </button>
-                <a
-                  href={encodeURI(RESUME_PDF)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-10 py-5 border-2 border-white text-white font-black text-sm uppercase tracking-widest hover:bg-white/10 transition-colors duration-300"
-                >
-                  <ExternalLink className="w-5 h-5" />
-                  Open in New Tab
-                </a>
-              </div>
+      <section className="py-14 sm:py-20">
+        <div className="wrap max-w-5xl">
+          <Reveal className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <div className="flex items-center gap-3 text-soft">
+              <FileText className="w-5 h-5 text-accent" />
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em]">
+                Neo_Dela_Torre_Resume.pdf
+              </span>
             </div>
-
-            <motion.p
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="text-lg text-[#a0a0a0] leading-relaxed max-w-2xl text-center"
-            >
-              View my complete professional background, experience, and qualifications.
-            </motion.p>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-24 sm:py-32">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
-          <div className="border-2 border-white/10 bg-white/5 rounded-none overflow-hidden p-6 sm:p-8">
-            <div className="relative bg-white/5">
-              <div
-                className="w-full bg-[#0a0a0a]"
-                style={{
-                  height: 'calc(100vh - 300px)',
-                  minHeight: '900px',
-                  maxHeight: '1200px',
-                }}
+            <div className="flex flex-wrap gap-3">
+              <button type="button" onClick={handleDownload} className="btn btn-primary">
+                <Download className="w-4 h-4" />
+                Download PDF
+              </button>
+              <a
+                href={encodeURI(RESUME_PDF)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline"
               >
+                <ExternalLink className="w-4 h-4" />
+                Open in new tab
+              </a>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.08}>
+            <div className="border border-line bg-surface overflow-hidden">
+              <div className="flex items-center gap-2 border-b border-line px-4 py-3">
+                <span className="w-2.5 h-2.5 rounded-full bg-line-strong" aria-hidden="true" />
+                <span className="w-2.5 h-2.5 rounded-full bg-line-strong" aria-hidden="true" />
+                <span className="w-2.5 h-2.5 rounded-full bg-accent" aria-hidden="true" />
+                <span className="ml-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted truncate">
+                  résumé — preview
+                </span>
+              </div>
+
+              <div className="relative bg-bg">
                 <iframe
-                  src={`${encodeURI(RESUME_PDF)}#toolbar=1&navpanes=1&scrollbar=1`}
-                  className="w-full h-full border-0"
+                  src={`${encodeURI(RESUME_PDF)}#toolbar=1&navpanes=1&scrollbar=1&view=FitH`}
+                  className="w-full border-0 h-[78vh] min-h-[620px]"
                   title="Neo Dela Torre Resume PDF"
-                  style={{ minHeight: '900px' }}
-                  allow="fullscreen"
-                >
+                />
+                <noscript>
                   <div className="p-12 text-center">
                     <div className="max-w-md mx-auto">
-                      <FileText className="w-16 h-16 text-white/40 mx-auto mb-4" />
-                      <p className="text-lg text-white/60 mb-2 font-bold">
-                        Unable to display PDF
+                      <FileText className="w-12 h-12 text-muted mx-auto mb-4" />
+                      <p className="text-base text-ink mb-2">Unable to display PDF</p>
+                      <p className="text-sm text-muted mb-6">
+                        Your browser may not support embedded PDFs. Download the file to view it.
                       </p>
-                      <p className="text-[#a0a0a0] mb-6">
-                        Your browser may not support embedded PDFs. Please download the file to view it.
-                      </p>
-                      <button
-                        onClick={handleDownload}
-                        className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black font-black border-2 border-black hover:bg-[#b0b0b0] transition-colors duration-300"
-                      >
-                        <Download className="w-5 h-5" />
+                      <button type="button" onClick={handleDownload} className="btn btn-primary">
+                        <Download className="w-4 h-4" />
                         Download Resume PDF
                       </button>
                     </div>
                   </div>
-                </iframe>
+                </noscript>
               </div>
             </div>
+          </Reveal>
 
-            <div className="mt-20 pt-20 border-t border-white/10">
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
-                <div>
-                  <p className="text-sm text-[#a0a0a0] mb-1">Need a copy for your records?</p>
-                  <p className="text-xs text-white/40">Download the PDF version for offline viewing or printing</p>
-                </div>
-                <button
-                  onClick={handleDownload}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black font-black border-2 border-black hover:bg-[#b0b0b0] transition-colors duration-300 whitespace-nowrap"
-                >
-                  <Download className="w-5 h-5" />
-                  Download PDF
-                </button>
-              </div>
-            </div>
-          </div>
+          <Reveal delay={0.12} className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm text-muted">
+            <p>Prefer a copy for your records? Grab the PDF — it prints cleanly too.</p>
+            <button type="button" onClick={handleDownload} className="link-quiet text-sm cursor-pointer">
+              <Download className="w-4 h-4" />
+              Download PDF
+            </button>
+          </Reveal>
         </div>
       </section>
-
-      <style jsx global>{`
-        @media print {
-          body {
-            background: white;
-          }
-          .print\\:hidden {
-            display: none;
-          }
-          iframe {
-            height: 100vh !important;
-            min-height: 100vh !important;
-          }
-        }
-      `}</style>
     </main>
   );
 }
