@@ -30,7 +30,7 @@ const projects = [
     id: 3,
     title: 'POSystem',
     description: 'Company login and management system with secure company-based authentication and streamlined access control.',
-    image: '/posystem-landing.png',
+    image: '/posystem-thumbnail.jpg',
     tags: ['Next.js', 'Authentication', 'Security', 'Full-Stack'],
     link: 'https://posystem-seven.vercel.app/',
     github: '#',

@@ -38,7 +38,7 @@ export const projects = [
     short: 'Company-based authentication and operations management system.',
     description:
       'A company login and management system designed for businesses to manage their operations efficiently. Features secure company-based authentication, user management, and streamlined access control for organizational workflows.',
-    image: '/posystem-hero.png',
+    image: '/posystem-thumbnail.jpg',
     tags: ['Next.js', 'Authentication', 'Company Management', 'Security', 'Full-Stack'],
     liveDemo: 'https://posystem-seven.vercel.app/',
     github: '#',
